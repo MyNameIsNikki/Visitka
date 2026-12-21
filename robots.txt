@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mynameisnikki.github.io/Visitka/sitemap.xml
