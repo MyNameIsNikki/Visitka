@@ -30,6 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&text=%E7%A7%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E6%8A%80%E8%A1%93%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%BC%B7%E3%81%BF%E5%B1%A5%E6%AD%B4%E6%9B%B8%E9%80%A3%E7%B5%A1%E5%85%88%E3%83%80%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E9%98%B2%E5%BE%A1%E3%83%8B%E5%A3%B1%E5%BC%90%E8%A3%BD%E5%93%81%E6%88%90%E9%95%B7%E6%8F%90%E6%A1%88%E6%A4%9C%E7%B4%A2%E3%82%8F%E3%81%9F%E3%81%97%E3%81%99%E3%81%A3%E3%81%8F%E3%81%B7%E3%82%8D%E3%81%98%E3%81%87%E3%81%A8%E3%81%8D%E3%82%8B%E3%82%8A%E3%82%8C%E3%82%87%E3%82%93%E3%82%89%E3%81%82%E3%82%81%E3%83%BC%E3%81%93%E3%81%B4%E3%81%90%E3%82%80%E3%81%8E%E3%81%AF%E3%81%B6&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81%E3%83%8B%E3%83%83%E3%82%AD%E3%81%A7%E3%81%99%E3%80%82%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%83%88%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E9%98%B2%E5%BE%A1%E5%8F%A4%E6%B1%A0%E3%82%84%E8%9B%99%E9%A3%9B%E3%81%B3%E8%BE%BC%E3%82%80%E6%B0%B4%E3%81%AE%E9%9F%B3%E7%A6%85%E4%BF%B3%E5%8F%A5&display=swap" rel="stylesheet">
 
 <script>document.documentElement.classList.add("js");</script>
 
@@ -86,6 +88,7 @@
     <a class="logo" href="#top" aria-label="Nikki.dev — на главную">
       <span class="logo-mark" aria-hidden="true">NA</span>
       <span>Nikki<span class="logo-muted">.dev</span></span>
+      <span class="hanko hanko--nav" lang="ja" aria-hidden="true">ニ</span>
     </a>
 
     <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
@@ -194,7 +197,16 @@
           <div class="portrait-grid" aria-hidden="true"></div>
           <canvas class="orb-canvas" id="orbCanvas" aria-hidden="true"></canvas>
 
+          <span class="hanko hanko--hero" lang="ja" aria-hidden="true">ニ</span>
+
+          <div class="card-tategaki" lang="ja" aria-hidden="true">
+            <b>プロダクト</b><i>・</i><span>インフラ</span><i>・</i><span>防御</span>
+          </div>
+
           <div class="profile-photo-wrap">
+            <svg class="enso" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="47" pathLength="100"/>
+            </svg>
             <img
               class="profile-photo"
               src="assets/avatar.jpg"
@@ -257,13 +269,13 @@
   <section class="section" id="about">
     <div class="container about-layout">
       <div class="about-sticky reveal">
-        <div class="kicker">Обо мне</div>
+        <div class="kicker">Обо мне <span class="kicker-jp" lang="ja">私について</span></div>
         <h2 class="section-title">Один человек —<br>вся команда.</h2>
         <div class="about-index">
-          01 / PRODUCT<br>
-          02 / INFRASTRUCTURE<br>
-          03 / SECURITY<br>
-          04 / GROWTH
+          <span><b>01</b> PRODUCT <i lang="ja">製品</i></span>
+          <span><b>02</b> INFRASTRUCTURE <i lang="ja">インフラ</i></span>
+          <span><b>03</b> SECURITY <i lang="ja">セキュリティ</i></span>
+          <span><b>04</b> GROWTH <i lang="ja">成長</i></span>
         </div>
       </div>
 
@@ -325,7 +337,7 @@
   <section class="section stack" id="stack">
     <div class="container">
       <div class="section-header reveal">
-        <div class="kicker">Технологический стек</div>
+        <div class="kicker">Технологический стек <span class="kicker-jp" lang="ja">技術スタック</span></div>
         <h2 class="section-title">Три трека.<br>Один инженер.</h2>
         <p class="section-description">
           Разработка, инфраструктура с безопасностью и рост продукта —
@@ -487,7 +499,7 @@
   <section class="section work" id="projects">
     <div class="container">
       <div class="section-header reveal">
-        <div class="kicker">Избранные проекты</div>
+        <div class="kicker">Избранные проекты <span class="kicker-jp" lang="ja">プロジェクト</span></div>
         <h2 class="section-title">Не учебные демо.<br>Работающие продукты.</h2>
         <p class="section-description">
           Публичные проекты, которые можно установить, проверить и использовать.
@@ -519,7 +531,7 @@
 
                 <form class="term-form" id="ocTerminalForm" autocomplete="off">
                   <label class="term-prompt" for="ocTerminalInput">❯</label>
-                  <input class="term-input" id="ocTerminalInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="введите help и нажмите Enter" aria-label="Команда для терминала oc-pilot">
+                  <input class="term-input" id="ocTerminalInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help · neofetch · jp · 俳句 → Enter" aria-label="Команда для терминала oc-pilot">
                 </form>
               </div>
             </div>
@@ -527,7 +539,7 @@
 
           <div class="project-content">
             <div class="project-top">
-              <span class="project-number">PROJECT / 01</span>
+              <span class="project-number">PROJECT / <b class="jp-num" lang="ja">壱</b></span>
               <a class="project-link" href="https://github.com/MyNameIsNikki/oc-pilot" target="_blank" rel="noopener">
                 GitHub
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -597,7 +609,7 @@
 
           <div class="project-content">
             <div class="project-top">
-              <span class="project-number">PROJECT / 02</span>
+              <span class="project-number">PROJECT / <b class="jp-num" lang="ja">弐</b></span>
               <a class="project-link" href="https://github.com/MyNameIsNikki/NikkiNet" target="_blank" rel="noopener">
                 GitHub
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -638,7 +650,7 @@
   <section class="section" id="expertise">
     <div class="container">
       <div class="section-header reveal">
-        <div class="kicker">Компетенции</div>
+        <div class="kicker">Компетенции <span class="kicker-jp" lang="ja">強み</span></div>
         <h2 class="section-title">От кода<br>до роста.</h2>
         <p class="section-description">
           Шесть направлений, которые обычно закрывают отдельные специалисты.
@@ -723,7 +735,7 @@
   <section class="section resume-section" id="resume">
     <div class="container">
       <div class="section-header reveal">
-        <div class="kicker">Актуальное резюме</div>
+        <div class="kicker">Актуальное резюме <span class="kicker-jp" lang="ja">履歴書</span></div>
         <h2 class="section-title">Коротко.<br>По существу.</h2>
         <p class="section-description">
           Веб-версия резюме для быстрого просмотра. Кнопка «Сохранить PDF»
@@ -940,7 +952,7 @@
     <div class="container">
       <div class="contact-card reveal">
         <div class="contact-content">
-          <div class="kicker">Контакты</div>
+          <div class="kicker">Контакты <span class="kicker-jp" lang="ja">連絡先</span></div>
 
           <h2 class="contact-title">
             Давайте сделаем<br>
@@ -982,7 +994,10 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <span>© 2026 Nikki Aleynikov. Full-Stack Engineer · DevSecOps · ML.</span>
+    <span class="footer-brand">
+      <span class="hanko hanko--footer" lang="ja" aria-hidden="true">ニ</span>
+      © 2026 Nikki Aleynikov. Full-Stack Engineer · DevSecOps · ML.
+    </span>
     <div class="footer-links">
       <a href="#top">Наверх</a>
       <a href="https://github.com/MyNameIsNikki" target="_blank" rel="noopener">GitHub</a>
@@ -999,7 +1014,7 @@
         <circle cx="11" cy="11" r="7"/>
         <path d="m20 20-3.5-3.5"/>
       </svg>
-      <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Куда перейти или что сделать?">
+      <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Куда перейти или что сделать? · 検索">
       <kbd>Esc</kbd>
     </div>
     <ul class="palette-list" id="paletteList" role="listbox" aria-label="Команды"></ul>
@@ -1020,7 +1035,7 @@
       </svg>
     </button>
 
-    <div class="modal-kicker">Рабочее предложение</div>
+    <div class="modal-kicker">Рабочее предложение · <span lang="ja">提案</span></div>
     <h2 id="modalTitle">Расскажите о задаче или позиции.</h2>
 
     <p class="modal-intro" id="modalIntro">

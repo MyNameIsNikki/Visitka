@@ -369,6 +369,10 @@
         '  <span class="term-command">oc-pilot --version</span> <span class="term-muted">— версия инструмента</span>',
         '  <span class="term-command">projects</span> <span class="term-muted">— открытые проекты</span>',
         '  <span class="term-command">contact</span> <span class="term-muted">— как связаться</span>',
+        '  <span class="term-command">neofetch</span> <span class="term-muted">— кратко о системе</span>',
+        '  <span class="term-command">jp</span> <span class="term-muted">— японские заметки</span>',
+        '  <span class="term-command">俳句</span> <span class="term-muted">/ haiku — хайку</span>',
+        '  <span class="term-command">zen</span> <span class="term-muted">— режим дзен</span>',
         '  <span class="term-command">clear</span> <span class="term-muted">— очистить вывод</span>'
       ],
       whoami: [
@@ -397,6 +401,35 @@
       "oc-pilot --version": [
         '<span class="term-ok">oc-pilot 1.4.0</span> <span class="term-muted">· Node.js 22+ · TypeScript ESM · MCP</span>'
       ],
+      neofetch: [
+        '<span class="term-ok">   ▲    </span>  <span class="term-command">nikki@portfolio</span>',
+        '<span class="term-ok">  ▲ ▲   </span>  <span class="term-muted">────────────────────</span>',
+        '<span class="term-ok"> ▲   ▲  </span>  <span class="term-info">OS:</span> Nikkix · Full-Stack Edition',
+        '<span class="term-ok">▲     ▲ </span>  <span class="term-info">Kernel:</span> 3 курс ЮФУ',
+        '<span class="term-ok">▲▲▲▲▲▲▲▲</span>  <span class="term-info">Shell:</span> zsh 5.9',
+        '          <span class="term-info">DE:</span> Ink + Lime',
+        '          <span class="term-info">Lang:</span> TypeScript · Python · 中文 A2',
+        '          <span class="term-info">Tracks:</span> Dev · Infra · Security · ML · Growth',
+        '          <span class="term-info">Theme:</span> Lime on Ink [dark]',
+        '          <span class="term-info">Uptime:</span> Open to work · Remote · UTC+3'
+      ],
+      jp: [
+        '<span class="term-jp">こんにちは、ニッキです。</span> <span class="term-muted">— привет, я Никки.</span>',
+        '<span class="term-jp">プロダクト・インフラ・防御</span> <span class="term-muted">— продукт, инфраструктура, защита.</span>',
+        '<span class="term-muted">Ещё: neofetch · 俳句 · zen</span>'
+      ],
+      "俳句": [
+        '<span class="term-jp">古池や蛙飛び込む水の音</span>',
+        '<span class="term-muted">— Басё: старый пруд, лягушка прыгает, всплеск воды.</span>',
+        '&nbsp;',
+        'код собирается · тесты зелёные —',
+        'тишина в терминале...',
+        '<span class="term-muted">— хайку дежурного инженера</span>'
+      ],
+      zen: [
+        '<span class="term-jp">禅</span> <span class="term-muted">— не трогай работающий код без причины.</span>',
+        '<span class="term-muted">Когда тесты зелёные, не ищи приключений в пятницу вечером.</span>'
+      ],
       sudo: [
         '<span class="term-warning">Permission denied:</span> only Nikki has root here.'
       ]
@@ -409,7 +442,16 @@
       "oc-pilot test guard --staged": "oc-pilot test guard --staged",
       "guard": "oc-pilot test guard --staged",
       "version": "oc-pilot --version",
-      "oc-pilot --version": "oc-pilot --version"
+      "oc-pilot --version": "oc-pilot --version",
+      "nf": "neofetch",
+      "neofetch": "neofetch",
+      "こんにちは": "jp",
+      "jp": "jp",
+      "俳句": "俳句",
+      "haiku": "俳句",
+      "хайку": "俳句",
+      "禅": "zen",
+      "zen": "zen"
     };
 
     function run(raw) {
@@ -429,7 +471,7 @@
       }
 
       if (lower === "hello" || lower === "hi" || lower === "привет") {
-        addLine('<span class="term-ok">Привет!</span> Набери <span class="term-command">help</span>, чтобы увидеть команды.');
+        addLine('<span class="term-ok">Привет!</span> <span class="term-jp">こんにちは</span> — набери <span class="term-command">help</span>, чтобы увидеть команды.');
         return;
       }
 
@@ -531,18 +573,18 @@
     }
 
     const items = [
-      { label: "Обо мне", kind: "секция", keywords: "about обо мне кто такой", run: () => goTo("#about") },
-      { label: "Технологический стек", kind: "секция", keywords: "stack стек технологии навыки", run: () => goTo("#stack") },
-      { label: "Проекты", kind: "секция", keywords: "projects работы портфолио oc-pilot nikkinet", run: () => goTo("#projects") },
-      { label: "Компетенции", kind: "секция", keywords: "expertise навыки компетенции", run: () => goTo("#expertise") },
-      { label: "Резюме", kind: "секция", keywords: "resume cv резюме", run: () => goTo("#resume") },
-      { label: "Контакты", kind: "секция", keywords: "contact контакты связаться", run: () => goTo("#contact") },
-      { label: "Предложить работу", kind: "действие", keywords: "offer hire нанять письмо contact", run: () => { const btn = document.querySelector(".open-contact"); if (btn) btn.click(); } },
-      { label: "Скопировать email", kind: "aleynikovnv@mail.ru", keywords: "copy email почта почта скопировать", run: async () => { const ok = await copyText("aleynikovnv@mail.ru"); notify(ok ? "Email скопирован" : "Не удалось скопировать email"); } },
-      { label: "Скопировать ссылку на резюме", kind: "ссылка", keywords: "copy resume link резюме ссылка", run: async () => { const url = `${window.location.href.split("#")[0]}#resume`; const ok = await copyText(url); notify(ok ? "Ссылка на резюме скопирована" : "Не удалось скопировать ссылку"); } },
-      { label: "Открыть Telegram", kind: "@Nikki_Commercial", keywords: "telegram tg телеграм написать", run: () => window.open("https://t.me/Nikki_Commercial", "_blank", "noopener") },
-      { label: "Открыть GitHub", kind: "MyNameIsNikki", keywords: "github гитхаб код репозитории", run: () => window.open("https://github.com/MyNameIsNikki", "_blank", "noopener") },
-      { label: "Написать на почту", kind: "mailto", keywords: "email почта написать письмо", run: () => { window.location.href = "mailto:aleynikovnv@mail.ru"; } }
+      { label: "Обо мне", kind: "секция", keywords: "about обо мне кто такой 私について わたし", run: () => goTo("#about") },
+      { label: "Технологический стек", kind: "секция", keywords: "stack стек технологии навыки 技術スタック すたっく", run: () => goTo("#stack") },
+      { label: "Проекты", kind: "секция", keywords: "projects работы портфолио oc-pilot nikkinet プロジェクト ぷろじぇくと", run: () => goTo("#projects") },
+      { label: "Компетенции", kind: "секция", keywords: "expertise навыки компетенции 強み すきる", run: () => goTo("#expertise") },
+      { label: "Резюме", kind: "секция", keywords: "resume cv резюме 履歴書 りれきしょ", run: () => goTo("#resume") },
+      { label: "Контакты", kind: "секция", keywords: "contact контакты связаться 連絡先 れんらく", run: () => goTo("#contact") },
+      { label: "Предложить работу", kind: "действие", keywords: "offer hire нанять письмо contact 提案 ていあん", run: () => { const btn = document.querySelector(".open-contact"); if (btn) btn.click(); } },
+      { label: "Скопировать email", kind: "aleynikovnv@mail.ru", keywords: "copy email почта почта скопировать めーる こぴー", run: async () => { const ok = await copyText("aleynikovnv@mail.ru"); notify(ok ? "Email скопирован" : "Не удалось скопировать email"); } },
+      { label: "Скопировать ссылку на резюме", kind: "ссылка", keywords: "copy resume link резюме ссылка 履歴書 りれきしょ こぴー", run: async () => { const url = `${window.location.href.split("#")[0]}#resume`; const ok = await copyText(url); notify(ok ? "Ссылка на резюме скопирована" : "Не удалось скопировать ссылку"); } },
+      { label: "Открыть Telegram", kind: "@Nikki_Commercial", keywords: "telegram tg телеграм написать てれぐらむ", run: () => window.open("https://t.me/Nikki_Commercial", "_blank", "noopener") },
+      { label: "Открыть GitHub", kind: "MyNameIsNikki", keywords: "github гитхаб код репозитории ぎっとはぶ", run: () => window.open("https://github.com/MyNameIsNikki", "_blank", "noopener") },
+      { label: "Написать на почту", kind: "mailto", keywords: "email почта написать письмо めーる", run: () => { window.location.href = "mailto:aleynikovnv@mail.ru"; } }
     ];
 
     let filtered = items;
