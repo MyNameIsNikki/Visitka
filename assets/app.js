@@ -65,11 +65,659 @@
     });
   })();
 
+  /* WebGL hero orb — wireframe sphere, orbit rings, pointer + scroll reactive. Falls back to the 2D canvas below. */
+  (function initHeroGL() {
+    const canvas = document.getElementById("orbCanvas");
+    const hero = document.querySelector(".hero");
+    if (!canvas || !hero) return;
+
+    let gl = null;
+    try {
+      const opts = { alpha: true, antialias: true, premultipliedAlpha: false, powerPreference: "default" };
+      gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
+    } catch {
+      gl = null;
+    }
+    if (!gl) return;
+
+    const vertexSource = `
+      attribute vec2 a_pos;
+      void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+    `;
+
+    const fragmentSource = `
+      precision highp float;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_ptr;
+      uniform float u_scroll;
+
+      mat2 rot(float a) {
+        float c = cos(a), s = sin(a);
+        return mat2(c, -s, s, c);
+      }
+
+      void main() {
+        vec2 p = (gl_FragCoord.xy * 2.0 - u_res) / min(u_res.x, u_res.y);
+        vec2 center = vec2(u_ptr.x * 0.045, 0.40 + u_ptr.y * 0.03 - u_scroll * 0.08);
+        vec2 q = p - center;
+        float r = length(q);
+        float R = 0.60;
+
+        vec3 col = vec3(0.0);
+        float alpha = 0.0;
+
+        // ambient violet halo
+        float halo = exp(-r * 2.0) * 0.34;
+        col += vec3(0.30, 0.20, 0.78) * halo;
+        alpha += halo * 0.8;
+
+        // tilted orbit rings
+        for (int i = 0; i < 3; i++) {
+          float fi = float(i);
+          vec2 e = rot(0.42 * sin(u_time * 0.22 + fi * 1.7) + fi * 0.55) * q;
+          e.y *= 1.85 + fi * 0.34;
+          float d = abs(length(e) - (0.72 + fi * 0.10));
+          float w = 0.0032 + fi * 0.0012;
+          float ring = smoothstep(w, 0.0, d);
+          vec3 rc = mix(vec3(0.72, 1.0, 0.33), vec3(0.48, 0.36, 1.0), fi / 2.0);
+          col += rc * ring * (0.55 - fi * 0.12);
+          alpha += ring * (0.5 - fi * 0.1);
+        }
+
+        // rotating wireframe sphere
+        if (r < R) {
+          float z = sqrt(max(0.0, R * R - r * r));
+          vec3 n = normalize(vec3(q / R, z / R));
+
+          float yaw = u_time * 0.20 + u_ptr.x * 0.65;
+          float pitch = 0.38 + u_ptr.y * 0.28 + sin(u_time * 0.13) * 0.08;
+          n.xz = rot(yaw) * n.xz;
+          n.yz = rot(pitch) * n.yz;
+
+          float lon = atan(n.z, n.x);
+          float lat = asin(clamp(n.y, -1.0, 1.0));
+
+          float gx = abs(fract(lon / 6.2831853 * 20.0 + 0.5) - 0.5);
+          float gy = abs(fract(lat / 3.14159265 * 11.0 + 0.5) - 0.5);
+          float line = max(smoothstep(0.095, 0.0, gx), smoothstep(0.075, 0.0, gy));
+
+          float nx = abs(fract(lon / 6.2831853 * 20.0 + 0.5) - 0.5);
+          float ny = abs(fract(lat / 3.14159265 * 11.0 + 0.5) - 0.5);
+          float dots = smoothstep(0.035, 0.0, length(vec2(nx, ny)));
+
+          float depth = clamp(z / R, 0.0, 1.0);
+          float rim = pow(1.0 - depth, 2.4);
+
+          col = vec3(0.035, 0.045, 0.10)
+              + vec3(0.36, 0.24, 0.86) * (0.25 * (1.0 - depth))
+              + vec3(0.02, 0.05, 0.04) * sin(lat * 40.0 + u_time) * 0.15;
+          alpha = 0.93;
+
+          col += vec3(0.72, 1.0, 0.33) * line * (0.28 + rim * 0.75);
+          col += vec3(0.72, 1.0, 0.33) * rim * 0.55;
+          col += vec3(0.80, 1.0, 0.60) * dots * 0.85;
+        }
+
+        // soft outer lime echo
+        float echo = smoothstep(0.018, 0.0, abs(r - (R + 0.035)));
+        col += vec3(0.72, 1.0, 0.33) * echo * 0.35;
+        alpha += echo * 0.3;
+
+        gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+      }
+    `;
+
+    function compile(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        gl.deleteShader(shader);
+        return null;
+      }
+      return shader;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vertexSource);
+    const fs = compile(gl.FRAGMENT_SHADER, fragmentSource);
+    if (!vs || !fs) return;
+
+    const program = gl.createProgram();
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+    const posLoc = gl.getAttribLocation(program, "a_pos");
+    const uRes = gl.getUniformLocation(program, "u_res");
+    const uTime = gl.getUniformLocation(program, "u_time");
+    const uPtr = gl.getUniformLocation(program, "u_ptr");
+    const uScroll = gl.getUniformLocation(program, "u_scroll");
+
+    canvas.dataset.renderer = "webgl";
+
+    let width = 0;
+    let height = 0;
+    let raf = 0;
+    let heroVisible = true;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let lastFrame = 0;
+    const coarse = !window.matchMedia("(pointer: fine)").matches;
+
+    function draw(now) {
+      raf = 0;
+      if (!width || !height) return;
+
+      currentX += (targetX - currentX) * 0.07;
+      currentY += (targetY - currentY) * 0.07;
+
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(program);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, reducedMotion ? 0.6 : now * 0.001);
+      gl.uniform2f(uPtr, currentX, currentY);
+      gl.uniform1f(uScroll, Math.min(window.scrollY / 700, 1));
+
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      if (!reducedMotion && heroVisible && !document.hidden) {
+        if (coarse) {
+          if (now - lastFrame > 33) {
+            lastFrame = now;
+            raf = requestAnimationFrame(draw);
+          } else {
+            raf = requestAnimationFrame(draw);
+          }
+        } else {
+          raf = requestAnimationFrame(draw);
+        }
+      }
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      if (raf) cancelAnimationFrame(raf);
+      draw(performance.now());
+    }
+
+    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener("resize", resize);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(entries => {
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible && !raf && !reducedMotion) draw(performance.now());
+      }, { threshold: 0.01 }).observe(hero);
+    }
+
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { targetX = 0; targetY = 0; }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !raf && !reducedMotion) draw(performance.now());
+    });
+
+    resize();
+  })();
+
+  /* Tilt + spotlight */
+  (function initTilt() {
+    if (reducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
+
+    const card = document.querySelector(".portrait-card");
+    const stage = document.querySelector(".hero-visual");
+    if (card && stage) {
+      stage.addEventListener("pointermove", event => {
+        const rect = stage.getBoundingClientRect();
+        const dx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const dy = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        const clamp = v => Math.max(-1, Math.min(1, v));
+        card.classList.add("is-tilting");
+        card.style.transform = `perspective(1000px) rotateX(${(-clamp(dy) * 5).toFixed(2)}deg) rotateY(${(clamp(dx) * 6).toFixed(2)}deg) translateY(-4px)`;
+      }, { passive: true });
+      stage.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        card.style.transform = "";
+      });
+    }
+
+    document.querySelectorAll(".project, .capability, .stack-group, .contact-card").forEach(el => {
+      el.addEventListener("pointermove", event => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+        el.style.setProperty("--my", `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+      }, { passive: true });
+    });
+  })();
+
+  /* Interactive oc-pilot terminal */
+  (function initTerminal() {
+    const root = document.getElementById("ocTerminal");
+    const body = document.getElementById("ocTerminalBody");
+    const output = document.getElementById("ocTerminalOutput");
+    const form = document.getElementById("ocTerminalForm");
+    const input = document.getElementById("ocTerminalInput");
+    if (!root || !body || !output || !form || !input) return;
+
+    const history = [];
+    let historyIndex = 0;
+
+    const scrollDown = () => { body.scrollTop = body.scrollHeight; };
+
+    function addLine(content, cls = "term-line") {
+      const line = document.createElement("div");
+      line.className = cls;
+      line.innerHTML = content;
+      output.appendChild(line);
+      scrollDown();
+    }
+
+    function echo(command) {
+      const line = document.createElement("div");
+      line.className = "term-line";
+      const prompt = document.createElement("span");
+      prompt.className = "term-prompt";
+      prompt.textContent = "❯ ";
+      line.appendChild(prompt);
+      line.appendChild(document.createTextNode(command));
+      output.appendChild(line);
+    }
+
+    const preflight = [
+      '<span class="term-muted">Inspecting staged changes...</span>',
+      "&nbsp;",
+      '<span class="term-ok">✓</span> secrets <span class="term-muted">.............. no leaked credentials</span>',
+      '<span class="term-ok">✓</span> dependencies <span class="term-muted">......... no risky changes</span>',
+      '<span class="term-warning">!</span> test-guard <span class="term-muted">........... assertion weakened</span>',
+      '<span class="term-ok">✓</span> boundaries <span class="term-muted">........... architecture respected</span>',
+      "&nbsp;",
+      '<span class="term-info">next:</span> <span class="term-command">oc-pilot test guard --staged</span>',
+      '<span class="term-muted">AI Hygiene Score</span> <span class="term-command">87 / 100</span>'
+    ];
+
+    const commands = {
+      help: [
+        '<span class="term-info">Доступные команды:</span>',
+        '  <span class="term-command">npx oc-pilot check preflight --staged</span> <span class="term-muted">— проверка изменений</span>',
+        '  <span class="term-command">oc-pilot test guard --staged</span> <span class="term-muted">— проверка тестов</span>',
+        '  <span class="term-command">oc-pilot --version</span> <span class="term-muted">— версия инструмента</span>',
+        '  <span class="term-command">projects</span> <span class="term-muted">— открытые проекты</span>',
+        '  <span class="term-command">contact</span> <span class="term-muted">— как связаться</span>',
+        '  <span class="term-command">clear</span> <span class="term-muted">— очистить вывод</span>'
+      ],
+      whoami: [
+        '<span class="term-ok">Nikki Aleynikov</span> — Full-Stack Engineer · DevSecOps · ML',
+        'Remote · UTC+3 · открыт для работы и стажировок'
+      ],
+      ls: [
+        'oc-pilot/    NikkiNet/    portfolio/'
+      ],
+      projects: [
+        '<span class="term-ok">oc-pilot</span> <span class="term-muted">—</span> DevSecOps-gate для AI-generated code',
+        '<span class="term-ok">NikkiNet</span> <span class="term-muted">—</span> автономный proxy manager для Windows',
+        '<span class="term-muted">github.com/MyNameIsNikki</span>'
+      ],
+      contact: [
+        'email:    <span class="term-command">aleynikovnv@mail.ru</span>',
+        'telegram: <span class="term-command">@Nikki_Commercial</span>',
+        'github:   <span class="term-command">github.com/MyNameIsNikki</span>'
+      ],
+      "oc-pilot test guard --staged": [
+        '<span class="term-info">Running test guard...</span>',
+        '<span class="term-warning">!</span> src/utils/parser.test.ts <span class="term-muted">— assertion weakened</span>',
+        '<span class="term-muted">suggested fix: restore expect(result).toEqual(expected)</span>',
+        '<span class="term-ok">✓</span> guard report written'
+      ],
+      "oc-pilot --version": [
+        '<span class="term-ok">oc-pilot 1.4.0</span> <span class="term-muted">· Node.js 22+ · TypeScript ESM · MCP</span>'
+      ],
+      sudo: [
+        '<span class="term-warning">Permission denied:</span> only Nikki has root here.'
+      ]
+    };
+
+    const aliases = {
+      "npx oc-pilot check preflight --staged": "npx oc-pilot check preflight --staged",
+      "preflight": "npx oc-pilot check preflight --staged",
+      "check": "npx oc-pilot check preflight --staged",
+      "oc-pilot test guard --staged": "oc-pilot test guard --staged",
+      "guard": "oc-pilot test guard --staged",
+      "version": "oc-pilot --version",
+      "oc-pilot --version": "oc-pilot --version"
+    };
+
+    function run(raw) {
+      const command = raw.trim();
+      if (!command) return;
+
+      echo(command);
+      history.push(command);
+      historyIndex = history.length;
+
+      const lower = command.toLowerCase();
+
+      if (lower === "clear" || lower === "cls") {
+        output.innerHTML = "";
+        scrollDown();
+        return;
+      }
+
+      if (lower === "hello" || lower === "hi" || lower === "привет") {
+        addLine('<span class="term-ok">Привет!</span> Набери <span class="term-command">help</span>, чтобы увидеть команды.');
+        return;
+      }
+
+      if (aliases[lower] === "npx oc-pilot check preflight --staged" || /^oc-pilot check/.test(lower)) {
+        preflight.forEach(line => addLine(line));
+        return;
+      }
+
+      const key = aliases[lower] || lower;
+      if (commands[key]) {
+        commands[key].forEach(line => addLine(line));
+        return;
+      }
+
+      addLine(`<span class="term-warning">command not found:</span> ${escapeHtml(command)} <span class="term-muted">· введите help</span>`);
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[ch]);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const value = input.value;
+      input.value = "";
+      run(value);
+    });
+
+    input.addEventListener("keydown", event => {
+      if (event.key === "ArrowUp") {
+        if (!history.length) return;
+        event.preventDefault();
+        historyIndex = Math.max(0, historyIndex - 1);
+        input.value = history[historyIndex] || "";
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        historyIndex = Math.min(history.length, historyIndex + 1);
+        input.value = history[historyIndex] || "";
+      }
+    });
+
+    root.addEventListener("click", event => {
+      if (event.target === input) return;
+      if (window.getSelection && String(window.getSelection()).length) return;
+      input.focus({ preventScroll: true });
+    });
+  })();
+
+  /* Command palette */
+  (function initPalette() {
+    const palette = document.getElementById("palette");
+    const input = document.getElementById("paletteInput");
+    const list = document.getElementById("paletteList");
+    const openButton = document.getElementById("paletteOpen");
+    if (!palette || !input || !list) return;
+
+    const main = document.getElementById("main");
+    const footer = document.querySelector(".footer");
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
+        area.remove();
+        return ok;
+      }
+    }
+
+    function notify(text) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.setAttribute("role", "status");
+      toast.textContent = text;
+      document.body.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add("show"));
+      window.setTimeout(() => {
+        toast.classList.remove("show");
+        window.setTimeout(() => toast.remove(), 300);
+      }, 2200);
+    }
+
+    function goTo(hash) {
+      const target = document.querySelector(hash);
+      if (!target) return;
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", hash);
+    }
+
+    const items = [
+      { label: "Обо мне", kind: "секция", keywords: "about обо мне кто такой", run: () => goTo("#about") },
+      { label: "Технологический стек", kind: "секция", keywords: "stack стек технологии навыки", run: () => goTo("#stack") },
+      { label: "Проекты", kind: "секция", keywords: "projects работы портфолио oc-pilot nikkinet", run: () => goTo("#projects") },
+      { label: "Компетенции", kind: "секция", keywords: "expertise навыки компетенции", run: () => goTo("#expertise") },
+      { label: "Резюме", kind: "секция", keywords: "resume cv резюме", run: () => goTo("#resume") },
+      { label: "Контакты", kind: "секция", keywords: "contact контакты связаться", run: () => goTo("#contact") },
+      { label: "Предложить работу", kind: "действие", keywords: "offer hire нанять письмо contact", run: () => { const btn = document.querySelector(".open-contact"); if (btn) btn.click(); } },
+      { label: "Скопировать email", kind: "aleynikovnv@mail.ru", keywords: "copy email почта почта скопировать", run: async () => { const ok = await copyText("aleynikovnv@mail.ru"); notify(ok ? "Email скопирован" : "Не удалось скопировать email"); } },
+      { label: "Скопировать ссылку на резюме", kind: "ссылка", keywords: "copy resume link резюме ссылка", run: async () => { const url = `${window.location.href.split("#")[0]}#resume`; const ok = await copyText(url); notify(ok ? "Ссылка на резюме скопирована" : "Не удалось скопировать ссылку"); } },
+      { label: "Открыть Telegram", kind: "@Nikki_Commercial", keywords: "telegram tg телеграм написать", run: () => window.open("https://t.me/Nikki_Commercial", "_blank", "noopener") },
+      { label: "Открыть GitHub", kind: "MyNameIsNikki", keywords: "github гитхаб код репозитории", run: () => window.open("https://github.com/MyNameIsNikki", "_blank", "noopener") },
+      { label: "Написать на почту", kind: "mailto", keywords: "email почта написать письмо", run: () => { window.location.href = "mailto:aleynikovnv@mail.ru"; } }
+    ];
+
+    let filtered = items;
+    let active = 0;
+    let lastFocus = null;
+    let open = false;
+
+    function render() {
+      list.innerHTML = "";
+      if (active >= filtered.length) active = Math.max(0, filtered.length - 1);
+
+      filtered.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "palette-item";
+        li.id = `palette-opt-${index}`;
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(index === active));
+
+        const label = document.createElement("span");
+        label.textContent = item.label;
+        const kind = document.createElement("span");
+        kind.className = "palette-kind";
+        kind.textContent = item.kind;
+
+        li.append(label, kind);
+        li.addEventListener("click", () => execute(index));
+        li.addEventListener("pointermove", () => {
+          if (active === index) return;
+          active = index;
+          updateActive();
+        });
+        list.appendChild(li);
+      });
+
+      input.setAttribute("aria-activedescendant", filtered.length ? `palette-opt-${active}` : "");
+    }
+
+    function updateActive() {
+      [...list.children].forEach((li, index) => {
+        li.setAttribute("aria-selected", String(index === active));
+      });
+      input.setAttribute("aria-activedescendant", filtered.length ? `palette-opt-${active}` : "");
+      const current = list.children[active];
+      if (current && current.scrollIntoView) current.scrollIntoView({ block: "nearest" });
+    }
+
+    function execute(index) {
+      const item = filtered[index];
+      if (!item) return;
+      closePalette();
+      window.setTimeout(() => item.run(), 0);
+    }
+
+    function setInert(value) {
+      [main, footer].forEach(el => { if (el) el.inert = value; });
+    }
+
+    function openPalette() {
+      if (open) return;
+      if (document.getElementById("contactModal")?.classList.contains("open")) return;
+      open = true;
+      lastFocus = document.activeElement;
+      palette.classList.add("open");
+      palette.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      setInert(true);
+      input.value = "";
+      filtered = items;
+      active = 0;
+      render();
+      window.setTimeout(() => input.focus(), 40);
+    }
+
+    function closePalette() {
+      if (!open) return;
+      open = false;
+      palette.classList.remove("open");
+      palette.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      setInert(false);
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
+
+    function applyFilter() {
+      const query = input.value.trim().toLowerCase();
+      filtered = !query ? items : items.filter(item =>
+        `${item.label} ${item.kind} ${item.keywords}`.toLowerCase().includes(query)
+      );
+      active = 0;
+      render();
+    }
+
+    input.addEventListener("input", applyFilter);
+
+    input.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (!filtered.length) return;
+        active = (active + 1) % filtered.length;
+        updateActive();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (!filtered.length) return;
+        active = (active - 1 + filtered.length) % filtered.length;
+        updateActive();
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        execute(active);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        closePalette();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+      }
+    });
+
+    palette.querySelectorAll("[data-close-palette]").forEach(el => {
+      el.addEventListener("click", closePalette);
+    });
+
+    if (openButton) openButton.addEventListener("click", openPalette);
+
+    document.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (open) closePalette();
+        else openPalette();
+      }
+    });
+  })();
+
+  /* Animated proof counters */
+  (function initCounters() {
+    const bar = document.querySelector(".proof-bar");
+    const numbers = [...document.querySelectorAll(".proof-number")];
+    if (!bar || !numbers.length || reducedMotion || !("IntersectionObserver" in window)) return;
+
+    const targets = numbers.map(el => {
+      const value = parseInt(el.textContent, 10);
+      if (!Number.isFinite(value) || !el.firstChild || el.firstChild.nodeType !== 3) return null;
+      return { el, node: el.firstChild, value, original: el.firstChild.nodeValue };
+    }).filter(Boolean);
+    if (!targets.length) return;
+
+    let played = false;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting || played) return;
+      played = true;
+      observer.disconnect();
+
+      const start = performance.now();
+      const duration = 1100;
+      const ease = t => 1 - Math.pow(1 - t, 3);
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = ease(progress);
+        targets.forEach(item => {
+          item.node.nodeValue = String(Math.round(item.value * eased));
+        });
+        if (progress < 1) requestAnimationFrame(tick);
+        else targets.forEach(item => { item.node.nodeValue = item.original; });
+      }
+      requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+
+    observer.observe(bar);
+  })();
+
   /* Procedural wireframe orb — canvas 2D, pauses when hero is off-screen. */
   (function initOrb() {
     const canvas = document.getElementById("orbCanvas");
     const hero = document.querySelector(".hero");
     if (!canvas || !hero) return;
+    if (canvas.dataset.renderer === "webgl") return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;

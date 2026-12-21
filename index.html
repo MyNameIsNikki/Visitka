@@ -100,6 +100,9 @@
       <a href="#projects">Проекты</a>
       <a href="#expertise">Компетенции</a>
       <a href="#resume">Резюме</a>
+      <button class="nav-cmd" id="paletteOpen" type="button" aria-label="Открыть командную панель" title="Командная панель">
+        <span>Ctrl K</span>
+      </button>
       <button class="nav-cta open-contact" type="button">Предложить работу</button>
     </div>
   </div>
@@ -495,28 +498,29 @@
       <div class="work-list">
         <article class="project reveal">
           <div class="project-visual">
-            <div class="terminal">
+            <div class="terminal terminal--live" id="ocTerminal">
               <div class="terminal-head">
                 <i></i><i></i><i></i>
                 <span class="terminal-name">oc-pilot / preflight</span>
               </div>
 
-              <div class="terminal-body">
-                <div><span class="term-prompt">❯</span> <span class="term-command">npx oc-pilot check preflight --staged</span></div>
-                <div class="term-muted">Inspecting staged changes...</div>
-                <br>
-                <div><span class="term-ok">✓</span> secrets <span class="term-muted">.............. no leaked credentials</span></div>
-                <div><span class="term-ok">✓</span> dependencies <span class="term-muted">......... no risky changes</span></div>
-                <div><span class="term-warning">!</span> test-guard <span class="term-muted">........... assertion weakened</span></div>
-                <div><span class="term-ok">✓</span> boundaries <span class="term-muted">........... architecture respected</span></div>
-                <br>
-                <div><span class="term-info">next:</span> <span class="term-command">oc-pilot test guard --staged</span></div>
-
-                <div class="score">
-                  <span class="term-muted">AI Hygiene Score</span>
-                  <span class="term-command"> 87 / 100</span>
-                  <div class="score-bar"></div>
+              <div class="terminal-body" id="ocTerminalBody">
+                <div id="ocTerminalOutput">
+                  <div class="term-line"><span class="term-prompt">❯</span> <span class="term-command">npx oc-pilot check preflight --staged</span></div>
+                  <div class="term-line term-muted">Inspecting staged changes...</div>
+                  <div class="term-line">&nbsp;</div>
+                  <div class="term-line"><span class="term-ok">✓</span> secrets <span class="term-muted">.............. no leaked credentials</span></div>
+                  <div class="term-line"><span class="term-ok">✓</span> dependencies <span class="term-muted">......... no risky changes</span></div>
+                  <div class="term-line"><span class="term-warning">!</span> test-guard <span class="term-muted">........... assertion weakened</span></div>
+                  <div class="term-line"><span class="term-ok">✓</span> boundaries <span class="term-muted">........... architecture respected</span></div>
+                  <div class="term-line">&nbsp;</div>
+                  <div class="term-line"><span class="term-info">next:</span> <span class="term-command">oc-pilot test guard --staged</span></div>
                 </div>
+
+                <form class="term-form" id="ocTerminalForm" autocomplete="off">
+                  <label class="term-prompt" for="ocTerminalInput">❯</label>
+                  <input class="term-input" id="ocTerminalInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="введите help и нажмите Enter" aria-label="Команда для терминала oc-pilot">
+                </form>
               </div>
             </div>
           </div>
@@ -986,6 +990,25 @@
     </div>
   </div>
 </footer>
+
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="palette-backdrop" data-close-palette></div>
+  <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Командная панель">
+    <div class="palette-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Куда перейти или что сделать?">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-list" id="paletteList" role="listbox" aria-label="Команды"></ul>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> навигация</span>
+      <span><kbd>Enter</kbd> выбрать</span>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="contactModal" aria-hidden="true">
   <div class="modal-backdrop" data-close-modal></div>
