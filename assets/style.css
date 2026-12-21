@@ -26,6 +26,9 @@
   --pixel: "DotGothic16", "Shippori Mincho", monospace;
   --vermilion: #e34234;
   --vermilion-soft: #ff6a55;
+  --sakura: #ffb7c5;
+  --sakura-deep: #ff8fab;
+  --sakura-pale: #ffe3ea;
 }
 
 *,
@@ -376,6 +379,16 @@ img {
   font: 600 13px/1 var(--jp);
   letter-spacing: .14em;
   text-transform: none;
+}
+
+.kicker::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  margin-left: 1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23ffb7c5'%3E%3Cellipse cx='12' cy='6' rx='3.3' ry='4.8'/%3E%3Cellipse cx='12' cy='6' rx='3.3' ry='4.8' transform='rotate(72 12 12)'/%3E%3Cellipse cx='12' cy='6' rx='3.3' ry='4.8' transform='rotate(144 12 12)'/%3E%3Cellipse cx='12' cy='6' rx='3.3' ry='4.8' transform='rotate(216 12 12)'/%3E%3Cellipse cx='12' cy='6' rx='3.3' ry='4.8' transform='rotate(288 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23e34234'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .9;
 }
 
 .section-title {
@@ -1925,6 +1938,63 @@ img {
   color: var(--danger);
 }
 
+/* Sakura — falling petals + blossom branches */
+
+.sakura-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sakura-branch {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sakura-branch--hero {
+  left: -54px;
+  bottom: -44px;
+  z-index: -1;
+  width: clamp(250px, 29vw, 420px);
+  opacity: .58;
+  filter: drop-shadow(0 14px 40px rgba(255, 143, 171, .14));
+}
+
+.sakura-branch--contact {
+  top: -24px;
+  right: -22px;
+  z-index: 0;
+  width: clamp(260px, 32vw, 440px);
+  transform: rotate(-6deg) scaleX(-1);
+  opacity: .58;
+  filter: drop-shadow(0 14px 40px rgba(255, 143, 171, .12));
+}
+
+@media (max-width: 1000px) {
+  .sakura-branch--hero {
+    top: 8px;
+    right: -92px;
+    bottom: auto;
+    left: auto;
+    width: 240px;
+    opacity: .24;
+  }
+}
+
+@media (max-width: 780px) {
+  .sakura-branch--contact {
+    top: -10px;
+    right: -82px;
+    width: 225px;
+    opacity: .3;
+  }
+}
+
 /* Command palette */
 
 .nav-cmd {
@@ -2621,6 +2691,8 @@ kbd {
   }
 
   .noise,
+  .sakura-canvas,
+  .sakura-branch,
   .announcement,
   .nav,
   .hero,

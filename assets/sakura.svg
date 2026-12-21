@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" fill="none">
+  <defs>
+    <linearGradient id="sakuraPetal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-38">
+      <stop offset="0" stop-color="#ff8fab"/>
+      <stop offset=".55" stop-color="#ffc2d1"/>
+      <stop offset="1" stop-color="#fff0f4"/>
+    </linearGradient>
+    <linearGradient id="sakuraBud" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d95f7d"/>
+      <stop offset="1" stop-color="#ffb7c5"/>
+    </linearGradient>
+    <g id="blossom">
+      <g fill="url(#sakuraPetal)" stroke="#ff9fb5" stroke-width=".7" stroke-linejoin="round">
+        <path d="M0 0C-4-7-15-11-15-23c0-9 8-14 13-10 1-2 2-4 2-5 0 1 1 3 2 5 5-4 13 1 13 10 0 12-11 16-15 23Z"/>
+        <path d="M0 0C-4-7-15-11-15-23c0-9 8-14 13-10 1-2 2-4 2-5 0 1 1 3 2 5 5-4 13 1 13 10 0 12-11 16-15 23Z" transform="rotate(72)"/>
+        <path d="M0 0C-4-7-15-11-15-23c0-9 8-14 13-10 1-2 2-4 2-5 0 1 1 3 2 5 5-4 13 1 13 10 0 12-11 16-15 23Z" transform="rotate(144)"/>
+        <path d="M0 0C-4-7-15-11-15-23c0-9 8-14 13-10 1-2 2-4 2-5 0 1 1 3 2 5 5-4 13 1 13 10 0 12-11 16-15 23Z" transform="rotate(216)"/>
+        <path d="M0 0C-4-7-15-11-15-23c0-9 8-14 13-10 1-2 2-4 2-5 0 1 1 3 2 5 5-4 13 1 13 10 0 12-11 16-15 23Z" transform="rotate(288)"/>
+      </g>
+      <g stroke="#ff8fab" stroke-width=".8" stroke-linecap="round" opacity=".55">
+        <path d="M0-6v-11M0-6l10-7M0-6l9 8M0-6l-9 8M0-6l-10-7"/>
+      </g>
+      <circle r="4.6" fill="#e34234"/>
+      <g fill="#ffe08a">
+        <circle cx="0" cy="-4.4" r="1"/>
+        <circle cx="4.2" cy="-1.4" r=".9"/>
+        <circle cx="2.6" cy="3.6" r=".9"/>
+        <circle cx="-2.6" cy="3.6" r=".9"/>
+        <circle cx="-4.2" cy="-1.4" r=".9"/>
+      </g>
+    </g>
+    <path id="freePetal" d="M0 0C-5-6-8-14-4-20c2 2 3 2 4 4 1-2 2-2 4-4 4 6 1 14-4 20Z"/>
+    <ellipse id="bud" rx="5" ry="8" fill="url(#sakuraBud)"/>
+  </defs>
+
+  <!-- ink-plum branch -->
+  <g stroke-linecap="round">
+    <path d="M-12 288C48 272 92 246 128 214c36-32 68-50 110-64 44-15 80-30 114-62 32-30 62-54 106-74" stroke="#5f3f4a" stroke-width="8"/>
+    <path d="M-6 284C52 268 92 242 126 210c34-30 66-48 108-62 42-14 76-28 108-58 30-28 58-52 98-70" stroke="#9c6f7a" stroke-width="2" opacity=".55"/>
+    <path d="M128 214c-18-14-34-30-46-46-10-16-18-32-22-48" stroke="#5f3f4a" stroke-width="4.2"/>
+    <path d="M82 168c-14-2-28-4-40-6" stroke="#5f3f4a" stroke-width="3"/>
+    <path d="M196 176c14 16 26 30 38 38 16 10 34 14 52 18" stroke="#5f3f4a" stroke-width="4"/>
+    <path d="M288 132c-2-18-8-34-16-48-8-12-16-22-22-30" stroke="#5f3f4a" stroke-width="3.8"/>
+    <path d="M352 88c16 10 32 16 48 24 12 6 24 14 36 26" stroke="#5f3f4a" stroke-width="3.8"/>
+    <path d="M238 150c-20-8-40-22-54-36-10-10-18-22-24-36" stroke="#5f3f4a" stroke-width="3.8"/>
+    <path d="M352 88c14-20 30-40 50-54 18-12 36-22 56-30" stroke="#5f3f4a" stroke-width="4.6"/>
+    <path d="M278 84c-8-10-16-18-28-30" stroke="#5f3f4a" stroke-width="2.6"/>
+    <path d="M398 112c10 2 22 2 34-2" stroke="#5f3f4a" stroke-width="2.6"/>
+    <path d="M144 200c4-16 4-32 0-46" stroke="#5f3f4a" stroke-width="2.8"/>
+  </g>
+
+  <!-- buds -->
+  <use href="#bud" transform="translate(52 110) rotate(-18) scale(.8)"/>
+  <use href="#bud" transform="translate(250 46) rotate(8) scale(.65)"/>
+  <use href="#bud" transform="translate(442 142) rotate(42) scale(.7)"/>
+  <use href="#bud" transform="translate(432 106) rotate(60) scale(.6)"/>
+  <use href="#bud" transform="translate(156 62) rotate(-24) scale(.7)"/>
+
+  <!-- blossoms -->
+  <use href="#blossom" transform="translate(28 252) rotate(18) scale(1.05)"/>
+  <use href="#blossom" transform="translate(68 205) rotate(-14) scale(.62)"/>
+  <use href="#blossom" transform="translate(58 124) rotate(22) scale(.82)"/>
+  <use href="#blossom" transform="translate(84 168) rotate(-8) scale(.56)"/>
+  <use href="#blossom" transform="translate(116 222) rotate(34) scale(.64)"/>
+  <use href="#blossom" transform="translate(160 76) rotate(12) scale(.9)"/>
+  <use href="#blossom" transform="translate(190 120) rotate(-26) scale(.58)"/>
+  <use href="#blossom" transform="translate(138 160) rotate(40) scale(.5)"/>
+  <use href="#blossom" transform="translate(250 56) rotate(-12) scale(.86)"/>
+  <use href="#blossom" transform="translate(276 90) rotate(26) scale(.52)"/>
+  <use href="#blossom" transform="translate(232 214) rotate(8) scale(.72)"/>
+  <use href="#blossom" transform="translate(288 234) rotate(-30) scale(.56)"/>
+  <use href="#blossom" transform="translate(352 86) rotate(20) scale(.62)"/>
+  <use href="#blossom" transform="translate(396 112) rotate(-16) scale(.82)"/>
+  <use href="#blossom" transform="translate(436 138) rotate(36) scale(.52)"/>
+  <use href="#blossom" transform="translate(452 18) rotate(-22) scale(.58)"/>
+
+  <!-- loose petals -->
+  <g fill="url(#sakuraPetal)" stroke="#ff9fb5" stroke-width=".6">
+    <use href="#freePetal" transform="translate(300 46) rotate(38) scale(.55)"/>
+    <use href="#freePetal" transform="translate(166 252) rotate(-42) scale(.5)"/>
+    <use href="#freePetal" transform="translate(326 168) rotate(72) scale(.45)"/>
+    <use href="#freePetal" transform="translate(418 214) rotate(-16) scale(.6)"/>
+    <use href="#freePetal" transform="translate(102 44) rotate(118) scale(.42)"/>
+  </g>
+</svg>

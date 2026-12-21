@@ -372,6 +372,7 @@
         '  <span class="term-command">neofetch</span> <span class="term-muted">— кратко о системе</span>',
         '  <span class="term-command">jp</span> <span class="term-muted">— японские заметки</span>',
         '  <span class="term-command">俳句</span> <span class="term-muted">/ haiku — хайку</span>',
+        '  <span class="term-command">桜</span> <span class="term-muted">/ sakura — цветение сакуры</span>',
         '  <span class="term-command">zen</span> <span class="term-muted">— режим дзен</span>',
         '  <span class="term-command">clear</span> <span class="term-muted">— очистить вывод</span>'
       ],
@@ -416,7 +417,7 @@
       jp: [
         '<span class="term-jp">こんにちは、ニッキです。</span> <span class="term-muted">— привет, я Никки.</span>',
         '<span class="term-jp">プロダクト・インフラ・防御</span> <span class="term-muted">— продукт, инфраструктура, защита.</span>',
-        '<span class="term-muted">Ещё: neofetch · 俳句 · zen</span>'
+        '<span class="term-muted">Ещё: neofetch · 俳句 · 桜 · zen</span>'
       ],
       "俳句": [
         '<span class="term-jp">古池や蛙飛び込む水の音</span>',
@@ -425,6 +426,11 @@
         'код собирается · тесты зелёные —',
         'тишина в терминале...',
         '<span class="term-muted">— хайку дежурного инженера</span>'
+      ],
+      sakura: [
+        '<span class="term-jp">桜</span> <span class="term-muted">— 花見 начался, лепестки уже в воздухе.</span>',
+        '<span class="term-jp">さまざまの事おもひ出す桜かな</span>',
+        '<span class="term-muted">— Басё: о стольком заставляют вспомнить цветущие вишни.</span>'
       ],
       zen: [
         '<span class="term-jp">禅</span> <span class="term-muted">— не трогай работающий код без причины.</span>',
@@ -450,6 +456,12 @@
       "俳句": "俳句",
       "haiku": "俳句",
       "хайку": "俳句",
+      "sakura": "sakura",
+      "сакура": "sakura",
+      "桜": "sakura",
+      "花見": "sakura",
+      "はなみ": "sakura",
+      "hanami": "sakura",
       "禅": "zen",
       "zen": "zen"
     };
@@ -483,6 +495,7 @@
       const key = aliases[lower] || lower;
       if (commands[key]) {
         commands[key].forEach(line => addLine(line));
+        if (key === "sakura") window.dispatchEvent(new CustomEvent("sakura:burst"));
         return;
       }
 
@@ -582,6 +595,7 @@
       { label: "Предложить работу", kind: "действие", keywords: "offer hire нанять письмо contact 提案 ていあん", run: () => { const btn = document.querySelector(".open-contact"); if (btn) btn.click(); } },
       { label: "Скопировать email", kind: "aleynikovnv@mail.ru", keywords: "copy email почта почта скопировать めーる こぴー", run: async () => { const ok = await copyText("aleynikovnv@mail.ru"); notify(ok ? "Email скопирован" : "Не удалось скопировать email"); } },
       { label: "Скопировать ссылку на резюме", kind: "ссылка", keywords: "copy resume link резюме ссылка 履歴書 りれきしょ こぴー", run: async () => { const url = `${window.location.href.split("#")[0]}#resume`; const ok = await copyText(url); notify(ok ? "Ссылка на резюме скопирована" : "Не удалось скопировать ссылку"); } },
+      { label: "Устроить цветение сакуры", kind: "桜", keywords: "sakura сакура さくら цветение лепестки hanami 桜 はな はなみ", run: () => { window.dispatchEvent(new CustomEvent("sakura:burst")); notify("Лепестки сакуры уже в воздухе"); } },
       { label: "Открыть Telegram", kind: "@Nikki_Commercial", keywords: "telegram tg телеграм написать てれぐらむ", run: () => window.open("https://t.me/Nikki_Commercial", "_blank", "noopener") },
       { label: "Открыть GitHub", kind: "MyNameIsNikki", keywords: "github гитхаб код репозитории ぎっとはぶ", run: () => window.open("https://github.com/MyNameIsNikki", "_blank", "noopener") },
       { label: "Написать на почту", kind: "mailto", keywords: "email почта написать письмо めーる", run: () => { window.location.href = "mailto:aleynikovnv@mail.ru"; } }
@@ -714,6 +728,208 @@
         else openPalette();
       }
     });
+  })();
+
+  /* Sakura — procedural falling petals on a fixed canvas. */
+  (function initSakura() {
+    const canvas = document.getElementById("sakuraCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const TAU = Math.PI * 2;
+    const colors = [
+      { fill: "rgba(255,214,224,", stroke: "rgba(255,143,171," },
+      { fill: "rgba(255,183,197,", stroke: "rgba(255,143,171," },
+      { fill: "rgba(255,143,171,", stroke: "rgba(227,66,52," },
+      { fill: "rgba(255,240,244,", stroke: "rgba(255,183,197," }
+    ];
+
+    const rand = (min, max) => min + Math.random() * (max - min);
+    let width = 0;
+    let height = 0;
+    let raf = 0;
+    let last = 0;
+    let wind = 0;
+    let pointerX = 0.5;
+    const petals = [];
+
+    function spawn(fromTop, burst) {
+      const edge = width < 640 ? 0.85 : 1;
+      return {
+        x: rand(-60, width + 60),
+        y: fromTop ? rand(-height * 0.25, -24) : rand(-20, height),
+        size: rand(5, 10) * edge,
+        vy: burst ? rand(75, 160) : rand(24, 54) * edge,
+        vx: rand(-14, 14),
+        rot: rand(0, TAU),
+        vr: rand(-1.3, 1.3),
+        flip: rand(0, TAU),
+        vf: rand(0.7, 1.9),
+        swayAmp: rand(8, 26),
+        swaySpeed: rand(0.35, 0.9),
+        phase: rand(0, TAU),
+        alpha: burst ? rand(0.55, 0.9) : rand(0.32, 0.78),
+        color: Math.floor(rand(0, colors.length)),
+        burst: Boolean(burst)
+      };
+    }
+
+    function drawPetal(p) {
+      const s = p.size;
+      const c = colors[p.color];
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      const flip = Math.cos(p.flip);
+      const sx = Math.abs(flip) < 0.14 ? (flip < 0 ? -0.14 : 0.14) : flip;
+      ctx.scale(sx, 1);
+
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.bezierCurveTo(s * 0.95, -s * 0.55, s * 0.72, s * 0.5, s * 0.14, s);
+      ctx.quadraticCurveTo(s * 0.04, s * 0.72, 0, s * 0.58);
+      ctx.quadraticCurveTo(-s * 0.04, s * 0.72, -s * 0.14, s);
+      ctx.bezierCurveTo(-s * 0.72, s * 0.5, -s * 0.95, -s * 0.55, 0, -s);
+      ctx.closePath();
+
+      ctx.fillStyle = `${c.fill}${p.alpha.toFixed(2)})`;
+      ctx.fill();
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = `${c.stroke}${(p.alpha * 0.75).toFixed(2)})`;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.55);
+      ctx.lineTo(0, s * 0.42);
+      ctx.strokeStyle = `${c.stroke}${(p.alpha * 0.35).toFixed(2)})`;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function countForWidth() {
+      return width < 640 ? 12 : width < 1100 ? 18 : 26;
+    }
+
+    function drawStatic() {
+      ctx.clearRect(0, 0, width, height);
+      const wanted = width < 640 ? 10 : width < 1100 ? 14 : 20;
+      while (petals.length < wanted) petals.push(spawn(false, false));
+      petals.length = wanted;
+      petals.forEach(p => {
+        p.x = Math.max(-20, Math.min(width + 20, p.x));
+        p.y = Math.max(-20, Math.min(height + 20, p.y));
+        drawPetal(p);
+      });
+    }
+
+    function step(now) {
+      raf = 0;
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+
+      const target = finePointer ? (pointerX - 0.5) * 44 : 0;
+      wind += (target - wind) * Math.min(1, dt * 1.6);
+      const gust = wind + Math.sin(now * 0.00018) * 9;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.phase += dt * p.swaySpeed;
+        p.x += (p.vx + Math.sin(p.phase) * p.swayAmp + gust) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        p.flip += p.vf * dt;
+
+        if (p.y > height + 40 || p.x < -110 || p.x > width + 110) {
+          if (p.burst) {
+            petals.splice(i, 1);
+            continue;
+          }
+          Object.assign(p, spawn(true, false));
+        }
+        drawPetal(p);
+      }
+
+      if (!document.hidden) raf = requestAnimationFrame(step);
+    }
+
+    function spawnBurst(amount) {
+      if (!width || !height || reducedMotion) return;
+      const available = Math.max(0, 90 - petals.length);
+      const n = Math.min(amount, available);
+      for (let i = 0; i < n; i++) {
+        const p = spawn(true, true);
+        p.y = rand(-height * 0.1, height * 0.35);
+        p.x = rand(-30, width + 30);
+        petals.push(p);
+      }
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const coarse = !finePointer;
+      const ratio = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      if (reducedMotion) {
+        drawStatic();
+        return;
+      }
+
+      const wanted = countForWidth();
+      const bursts = petals.filter(p => p.burst);
+      const regular = petals.filter(p => !p.burst);
+      if (regular.length > wanted) regular.length = wanted;
+      while (regular.length < wanted) regular.push(spawn(false, false));
+      petals.length = 0;
+      petals.push(...regular, ...bursts);
+
+      if (!raf && !document.hidden) {
+        last = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    }
+
+    let resizeQueued = false;
+    window.addEventListener("resize", () => {
+      if (resizeQueued) return;
+      resizeQueued = true;
+      requestAnimationFrame(() => {
+        resizeQueued = false;
+        resize();
+      });
+    }, { passive: true });
+
+    if (finePointer && !reducedMotion) {
+      window.addEventListener("pointermove", event => {
+        pointerX = event.clientX / Math.max(1, width);
+      }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", () => { pointerX = 0.5; });
+    }
+
+    window.addEventListener("sakura:burst", () => spawnBurst(28));
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (!reducedMotion && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    });
+
+    resize();
   })();
 
   /* Animated proof counters */
