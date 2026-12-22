@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aleynikki.ru/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://aleynikki.ru/services/websites/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://aleynikki.ru/services/crm/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://aleynikki.ru/services/automation/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://aleynikki.ru/services/web-apps/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://aleynikki.ru/services/mvp/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://aleynikki.ru/services/devops/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://aleynikki.ru/services/ai-security/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://aleynikki.ru/</loc></url>
+  <url><loc>https://aleynikki.ru/services/websites/</loc></url>
+  <url><loc>https://aleynikki.ru/services/crm/</loc></url>
+  <url><loc>https://aleynikki.ru/services/automation/</loc></url>
+  <url><loc>https://aleynikki.ru/services/web-apps/</loc></url>
+  <url><loc>https://aleynikki.ru/services/mvp/</loc></url>
+  <url><loc>https://aleynikki.ru/services/devops/</loc></url>
+  <url><loc>https://aleynikki.ru/services/ai-security/</loc></url>
 </urlset>
