@@ -1,4 +1,4 @@
-/* Nikki Aleynikov — portfolio. Design intent: oversized Cyrillic display type over an orbital portrait; quiet ruled sections; one lime accent, violet/sky only as atmosphere. */
+/* Никита Алейников — portfolio. Design intent: oversized Cyrillic display type over an orbital portrait; quiet ruled sections; one lime accent, violet/sky only as atmosphere. */
 
 :root {
   --bg: #07080d;
@@ -19,11 +19,11 @@
   --orange: #ffb86b;
   --danger: #ff7f7f;
   --max: 1220px;
-  --display: "Unbounded", "Shippori Mincho", system-ui, sans-serif;
-  --body: "Onest", "Shippori Mincho", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", "DotGothic16", "Shippori Mincho", ui-monospace, "Cascadia Code", monospace;
-  --jp: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
-  --pixel: "DotGothic16", "Shippori Mincho", monospace;
+  --display: "Arial", "Segoe UI", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --jp: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --pixel: ui-monospace, Consolas, monospace;
   --vermilion: #e34234;
   --vermilion-soft: #ff6a55;
   --sakura: #ffb7c5;
