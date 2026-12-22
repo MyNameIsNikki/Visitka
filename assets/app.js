@@ -3,7 +3,7 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Reveal on scroll — runs first so later failures cannot hide the page. */
+  /* Reveal on scroll – runs first so later failures cannot hide the page. */
   (function initReveal() {
     const items = document.querySelectorAll(".reveal");
     if (!items.length) return;
@@ -65,7 +65,7 @@
     });
   })();
 
-  /* WebGL hero orb — wireframe sphere, orbit rings, pointer + scroll reactive. Falls back to the 2D canvas below. */
+  /* WebGL hero orb – wireframe sphere, orbit rings, pointer + scroll reactive. Falls back to the 2D canvas below. */
   (function initHeroGL() {
     const canvas = document.getElementById("orbCanvas");
     const hero = document.querySelector(".hero");
@@ -374,21 +374,21 @@
     const commands = {
       help: [
         '<span class="term-info">Доступные команды:</span>',
-        '  <span class="term-command">npx oc-pilot check preflight --staged</span> <span class="term-muted">— проверка изменений</span>',
-        '  <span class="term-command">oc-pilot test guard --staged</span> <span class="term-muted">— проверка тестов</span>',
-        '  <span class="term-command">oc-pilot --version</span> <span class="term-muted">— версия инструмента</span>',
-        '  <span class="term-command">services</span> <span class="term-muted">— услуги и цены</span>',
-        '  <span class="term-command">projects</span> <span class="term-muted">— кейсы и продукты</span>',
-        '  <span class="term-command">contact</span> <span class="term-muted">— как связаться</span>',
-        '  <span class="term-command">neofetch</span> <span class="term-muted">— кратко о системе</span>',
-        '  <span class="term-command">jp</span> <span class="term-muted">— японские заметки</span>',
-        '  <span class="term-command">俳句</span> <span class="term-muted">/ haiku — хайку</span>',
-        '  <span class="term-command">桜</span> <span class="term-muted">/ sakura — цветение сакуры</span>',
-        '  <span class="term-command">zen</span> <span class="term-muted">— режим дзен</span>',
-        '  <span class="term-command">clear</span> <span class="term-muted">— очистить вывод</span>'
+        '  <span class="term-command">npx oc-pilot check preflight --staged</span> <span class="term-muted">– проверка изменений</span>',
+        '  <span class="term-command">oc-pilot test guard --staged</span> <span class="term-muted">– проверка тестов</span>',
+        '  <span class="term-command">oc-pilot --version</span> <span class="term-muted">– версия инструмента</span>',
+        '  <span class="term-command">services</span> <span class="term-muted">– услуги и цены</span>',
+        '  <span class="term-command">projects</span> <span class="term-muted">– кейсы и продукты</span>',
+        '  <span class="term-command">contact</span> <span class="term-muted">– как связаться</span>',
+        '  <span class="term-command">neofetch</span> <span class="term-muted">– кратко о системе</span>',
+        '  <span class="term-command">jp</span> <span class="term-muted">– японские заметки</span>',
+        '  <span class="term-command">俳句</span> <span class="term-muted">/ haiku – хайку</span>',
+        '  <span class="term-command">桜</span> <span class="term-muted">/ sakura – цветение сакуры</span>',
+        '  <span class="term-command">zen</span> <span class="term-muted">– режим дзен</span>',
+        '  <span class="term-command">clear</span> <span class="term-muted">– очистить вывод</span>'
       ],
       whoami: [
-        '<span class="term-ok">Nikki</span> — делаю сайты, CRM, сервисы и автоматизацию под ключ.',
+        '<span class="term-ok">Nikki</span> – делаю сайты, CRM, сервисы и автоматизацию под ключ.',
         'Remote · UTC+3 · открыт для новых проектов'
       ],
       ls: [
@@ -407,9 +407,9 @@
         '<span class="term-muted">Оценка бесплатно · кнопка «Обсудить проект»</span>'
       ],
       projects: [
-        '<span class="term-ok">oc-pilot</span> <span class="term-muted">—</span> проверка качества и безопасности кода с AI',
-        '<span class="term-ok">NikkiNet</span> <span class="term-muted">—</span> стабильный доступ к сети для Windows',
-        '<span class="term-ok">Sablegrit</span> <span class="term-muted">—</span> локальная OSINT-платформа на Rust для досье и расследований',
+        '<span class="term-ok">oc-pilot</span> <span class="term-muted">–</span> проверка качества и безопасности кода с AI',
+        '<span class="term-ok">NikkiNet</span> <span class="term-muted">–</span> стабильный доступ к сети для Windows',
+        '<span class="term-ok">Sablegrit</span> <span class="term-muted">–</span> локальная OSINT-платформа на Rust для досье и расследований',
         '<span class="term-muted">github.com/MyNameIsNikki</span>'
       ],
       contact: [
@@ -419,7 +419,7 @@
       ],
       "oc-pilot test guard --staged": [
         '<span class="term-info">Running test guard...</span>',
-        '<span class="term-warning">!</span> src/utils/parser.test.ts <span class="term-muted">— assertion weakened</span>',
+        '<span class="term-warning">!</span> src/utils/parser.test.ts <span class="term-muted">– assertion weakened</span>',
         '<span class="term-muted">suggested fix: restore expect(result).toEqual(expected)</span>',
         '<span class="term-ok">✓</span> guard report written'
       ],
@@ -439,25 +439,25 @@
         '          <span class="term-info">Uptime:</span> Open to work · Remote · UTC+3'
       ],
       jp: [
-        '<span class="term-jp">こんにちは、ニッキです。</span> <span class="term-muted">— привет, я Никки.</span>',
-        '<span class="term-jp">プロダクト・インフラ・防御</span> <span class="term-muted">— продукт, инфраструктура, защита.</span>',
+        '<span class="term-jp">こんにちは、ニッキです。</span> <span class="term-muted">– привет, я Никки.</span>',
+        '<span class="term-jp">プロダクト・インフラ・防御</span> <span class="term-muted">– продукт, инфраструктура, защита.</span>',
         '<span class="term-muted">Ещё: neofetch · 俳句 · 桜 · zen</span>'
       ],
       "俳句": [
         '<span class="term-jp">古池や蛙飛び込む水の音</span>',
-        '<span class="term-muted">— Басё: старый пруд, лягушка прыгает, всплеск воды.</span>',
+        '<span class="term-muted">– Басё: старый пруд, лягушка прыгает, всплеск воды.</span>',
         '&nbsp;',
-        'код собирается · тесты зелёные —',
+        'код собирается · тесты зелёные –',
         'тишина в терминале...',
-        '<span class="term-muted">— хайку дежурного инженера</span>'
+        '<span class="term-muted">– хайку дежурного инженера</span>'
       ],
       sakura: [
-        '<span class="term-jp">桜</span> <span class="term-muted">— 花見 начался, лепестки уже в воздухе.</span>',
+        '<span class="term-jp">桜</span> <span class="term-muted">– 花見 начался, лепестки уже в воздухе.</span>',
         '<span class="term-jp">さまざまの事おもひ出す桜かな</span>',
-        '<span class="term-muted">— Басё: о стольком заставляют вспомнить цветущие вишни.</span>'
+        '<span class="term-muted">– Басё: о стольком заставляют вспомнить цветущие вишни.</span>'
       ],
       zen: [
-        '<span class="term-jp">禅</span> <span class="term-muted">— не трогай работающий код без причины.</span>',
+        '<span class="term-jp">禅</span> <span class="term-muted">– не трогай работающий код без причины.</span>',
         '<span class="term-muted">Когда тесты зелёные, не ищи приключений в пятницу вечером.</span>'
       ],
       sudo: [
@@ -513,7 +513,7 @@
       }
 
       if (lower === "hello" || lower === "hi" || lower === "привет") {
-        addLine('<span class="term-ok">Привет!</span> <span class="term-jp">こんにちは</span> — набери <span class="term-command">help</span>, чтобы увидеть команды.');
+        addLine('<span class="term-ok">Привет!</span> <span class="term-jp">こんにちは</span> – набери <span class="term-command">help</span>, чтобы увидеть команды.');
         return;
       }
 
@@ -764,7 +764,7 @@
     });
   })();
 
-  /* Sakura — procedural falling petals on a fixed canvas. */
+  /* Sakura – procedural falling petals on a fixed canvas. */
   (function initSakura() {
     const canvas = document.getElementById("sakuraCanvas");
     const hero = document.querySelector(".hero");
@@ -1201,11 +1201,11 @@
       const name = String(data.get("name") || "").trim();
       const company = String(data.get("company") || "").trim() || "не указана";
       const type = String(data.get("type") || "Заказ сайта или сервиса");
-      const budget = String(data.get("budget") || "Пока не знаю — нужна оценка");
+      const budget = String(data.get("budget") || "Пока не знаю – нужна оценка");
       const contact = String(data.get("contact") || "").trim();
       const message = String(data.get("message") || "").trim();
 
-      const subject = `Заказ: ${type} — ${name}`;
+      const subject = `Заказ: ${type} – ${name}`;
       const body = [
         "Здравствуйте, Nikki!",
         "",
@@ -1267,7 +1267,7 @@
         const { subject, body } = buildLetter();
         const copied = await copyText(`Кому: aleynikovnv@mail.ru\nТема: ${subject}\n\n${body}`);
         setStatus(copied
-          ? "Письмо скопировано — вставьте его в почту или Telegram."
+          ? "Письмо скопировано – вставьте его в почту или Telegram."
           : "Не удалось скопировать автоматически. Выделите текст письма вручную.", !copied);
       });
     }

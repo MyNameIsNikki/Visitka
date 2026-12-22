@@ -1,4 +1,4 @@
-/* Никита Алейников — portfolio. Design intent: oversized Cyrillic display type over an orbital portrait; quiet ruled sections; one lime accent, violet/sky only as atmosphere. */
+/* Никита Алейников – portfolio. Design intent: oversized Cyrillic display type over an orbital portrait; quiet ruled sections; one lime accent, violet/sky only as atmosphere. */
 
 :root {
   --bg: #07080d;
@@ -740,7 +740,7 @@ img {
 .float-three { bottom: -24px; left: -26px; }
 .float-three svg { color: var(--sky); }
 
-/* Japanese accents — hanko seal, vertical hero inscription */
+/* Japanese accents – hanko seal, vertical hero inscription */
 
 .hanko {
   display: inline-grid;
@@ -1015,7 +1015,7 @@ img {
   z-index: 1;
 }
 
-/* Asanoha lattice — faint, corner-masked */
+/* Asanoha lattice – faint, corner-masked */
 .stack-group::before,
 .capability::before {
   content: "";
@@ -2669,7 +2669,7 @@ img {
   color: var(--danger);
 }
 
-/* Sakura — falling petals + blossom branches */
+/* Sakura – falling petals + blossom branches */
 
 .sakura-canvas {
   position: fixed;
@@ -3036,7 +3036,7 @@ kbd {
   transform: translate(-50%, 0);
 }
 
-/* Reveal — only hidden when JS is confirmed available */
+/* Reveal – only hidden when JS is confirmed available */
 
 .js .reveal {
   opacity: 0;
@@ -3415,7 +3415,7 @@ kbd {
   }
 }
 
-/* Print — resume only */
+/* Print – resume only */
 
 @media print {
   @page {
