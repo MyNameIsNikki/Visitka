@@ -367,7 +367,8 @@
         '  <span class="term-command">npx oc-pilot check preflight --staged</span> <span class="term-muted">— проверка изменений</span>',
         '  <span class="term-command">oc-pilot test guard --staged</span> <span class="term-muted">— проверка тестов</span>',
         '  <span class="term-command">oc-pilot --version</span> <span class="term-muted">— версия инструмента</span>',
-        '  <span class="term-command">projects</span> <span class="term-muted">— открытые проекты</span>',
+        '  <span class="term-command">services</span> <span class="term-muted">— услуги и цены</span>',
+        '  <span class="term-command">projects</span> <span class="term-muted">— кейсы и продукты</span>',
         '  <span class="term-command">contact</span> <span class="term-muted">— как связаться</span>',
         '  <span class="term-command">neofetch</span> <span class="term-muted">— кратко о системе</span>',
         '  <span class="term-command">jp</span> <span class="term-muted">— японские заметки</span>',
@@ -377,15 +378,24 @@
         '  <span class="term-command">clear</span> <span class="term-muted">— очистить вывод</span>'
       ],
       whoami: [
-        '<span class="term-ok">Nikki Aleynikov</span> — Full-Stack Engineer · DevSecOps · ML',
-        'Remote · UTC+3 · открыт для работы и стажировок'
+        '<span class="term-ok">Nikki</span> — делаю сайты, сервисы и автоматизацию под ключ.',
+        'Remote · UTC+3 · открыт для новых проектов'
       ],
       ls: [
         'oc-pilot/    NikkiNet/    portfolio/'
       ],
+      services: [
+        '<span class="term-info">Что можно заказать:</span>',
+        '  лендинг ............. <span class="term-ok">от 15 000 ₽</span> · 3–5 дней',
+        '  корпоративный сайт .. <span class="term-ok">от 35 000 ₽</span> · 1–2 недели',
+        '  веб-приложение ...... <span class="term-ok">от 60 000 ₽</span> · от 3 недель',
+        '  бот / автоматизация . <span class="term-ok">от 15 000 ₽</span> · 2–7 дней',
+        '  DevOps / защита / AI  <span class="term-ok">от 25 000 ₽</span>',
+        '<span class="term-muted">Оценка бесплатно · кнопка «Обсудить проект»</span>'
+      ],
       projects: [
-        '<span class="term-ok">oc-pilot</span> <span class="term-muted">—</span> DevSecOps-gate для AI-generated code',
-        '<span class="term-ok">NikkiNet</span> <span class="term-muted">—</span> автономный proxy manager для Windows',
+        '<span class="term-ok">oc-pilot</span> <span class="term-muted">—</span> проверка качества и безопасности кода с AI',
+        '<span class="term-ok">NikkiNet</span> <span class="term-muted">—</span> стабильный доступ к сети для Windows',
         '<span class="term-muted">github.com/MyNameIsNikki</span>'
       ],
       contact: [
@@ -451,6 +461,12 @@
       "oc-pilot --version": "oc-pilot --version",
       "nf": "neofetch",
       "neofetch": "neofetch",
+      "services": "services",
+      "service": "services",
+      "prices": "services",
+      "услуги": "services",
+      "цены": "services",
+      "заказ": "services",
       "こんにちは": "jp",
       "jp": "jp",
       "俳句": "俳句",
@@ -586,13 +602,15 @@
     }
 
     const items = [
+      { label: "Услуги и цены", kind: "секция", keywords: "services услуги цены стоимость заказать сайт лендинг бот автоматизация サービス さーびす", run: () => goTo("#services") },
+      { label: "Кейсы и проекты", kind: "секция", keywords: "projects кейсы работы портфолио oc-pilot nikkinet プロジェクト ぷろじぇくと", run: () => goTo("#projects") },
+      { label: "Как я работаю", kind: "секция", keywords: "process процесс этапы как работаю сроки оплата 流れ ながれ", run: () => goTo("#process") },
       { label: "Обо мне", kind: "секция", keywords: "about обо мне кто такой 私について わたし", run: () => goTo("#about") },
-      { label: "Технологический стек", kind: "секция", keywords: "stack стек технологии навыки 技術スタック すたっく", run: () => goTo("#stack") },
-      { label: "Проекты", kind: "секция", keywords: "projects работы портфолио oc-pilot nikkinet プロジェクト ぷろじぇくと", run: () => goTo("#projects") },
-      { label: "Компетенции", kind: "секция", keywords: "expertise навыки компетенции 強み すきる", run: () => goTo("#expertise") },
+      { label: "Технологии", kind: "секция", keywords: "stack стек технологии навыки 技術スタック すたっく", run: () => goTo("#stack") },
+      { label: "Частые вопросы", kind: "секция", keywords: "faq вопросы ответы цена сроки 質問 しつもん", run: () => goTo("#faq") },
       { label: "Резюме", kind: "секция", keywords: "resume cv резюме 履歴書 りれきしょ", run: () => goTo("#resume") },
       { label: "Контакты", kind: "секция", keywords: "contact контакты связаться 連絡先 れんらく", run: () => goTo("#contact") },
-      { label: "Предложить работу", kind: "действие", keywords: "offer hire нанять письмо contact 提案 ていあん", run: () => { const btn = document.querySelector(".open-contact"); if (btn) btn.click(); } },
+      { label: "Обсудить проект", kind: "действие", keywords: "offer hire заказ нанять письмо смета contact 提案 ていあん", run: () => { const btn = document.querySelector(".nav-cta.open-contact") || document.querySelector(".open-contact"); if (btn) btn.click(); } },
       { label: "Скопировать email", kind: "aleynikovnv@mail.ru", keywords: "copy email почта почта скопировать めーる こぴー", run: async () => { const ok = await copyText("aleynikovnv@mail.ru"); notify(ok ? "Email скопирован" : "Не удалось скопировать email"); } },
       { label: "Скопировать ссылку на резюме", kind: "ссылка", keywords: "copy resume link резюме ссылка 履歴書 りれきしょ こぴー", run: async () => { const url = `${window.location.href.split("#")[0]}#resume`; const ok = await copyText(url); notify(ok ? "Ссылка на резюме скопирована" : "Не удалось скопировать ссылку"); } },
       { label: "Устроить цветение сакуры", kind: "桜", keywords: "sakura сакура さくら цветение лепестки hanami 桜 はな はなみ", run: () => { window.dispatchEvent(new CustomEvent("sakura:burst")); notify("Лепестки сакуры уже в воздухе"); } },
@@ -1127,8 +1145,14 @@
       });
     }
 
-    function openModal() {
+    function openModal(trigger) {
       opener = document.activeElement;
+      const typeSelect = form ? form.querySelector("#contactType") : null;
+      const wanted = trigger && trigger.dataset ? trigger.dataset.service : "";
+      if (typeSelect && wanted) {
+        const match = [...typeSelect.options].find(opt => opt.textContent.trim() === wanted);
+        if (match) typeSelect.value = match.value || match.textContent;
+      }
       const links = document.getElementById("navLinks");
       if (links) links.classList.remove("open");
       const toggle = document.getElementById("mobileToggle");
@@ -1155,7 +1179,7 @@
     }
 
     document.querySelectorAll(".open-contact").forEach(button => {
-      button.addEventListener("click", openModal);
+      button.addEventListener("click", () => openModal(button));
     });
 
     modal.querySelectorAll("[data-close-modal]").forEach(el => {
@@ -1197,25 +1221,25 @@
       const data = new FormData(form);
       const name = String(data.get("name") || "").trim();
       const company = String(data.get("company") || "").trim() || "не указана";
-      const type = String(data.get("type") || "Рабочее предложение");
-      const direction = String(data.get("direction") || "Full-Stack");
+      const type = String(data.get("type") || "Заказ сайта или сервиса");
+      const budget = String(data.get("budget") || "Пока не знаю — нужна оценка");
       const contact = String(data.get("contact") || "").trim();
       const message = String(data.get("message") || "").trim();
 
-      const subject = `${type} (${direction}): предложение для Nikki Aleynikov`;
+      const subject = `Заказ: ${type} — ${name}`;
       const body = [
         "Здравствуйте, Nikki!",
         "",
         `Меня зовут ${name}.`,
-        `Компания: ${company}`,
-        `Формат: ${type}`,
-        `Направление: ${direction}`,
+        `Компания / проект: ${company}`,
+        `Что нужно сделать: ${type}`,
+        `Ориентировочный бюджет: ${budget}`,
         `Контакт для ответа: ${contact}`,
         "",
-        "О позиции или задаче:",
+        "О задаче:",
         message,
         "",
-        "Письмо отправлено с сайта-портфолио."
+        "Письмо составлено на сайте-портфолио."
       ].join("\n");
 
       return { subject, body };
