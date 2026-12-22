@@ -73,7 +73,7 @@
 
     let gl = null;
     try {
-      const opts = { alpha: true, antialias: true, premultipliedAlpha: false, powerPreference: "default" };
+      const opts = { alpha: true, antialias: false, premultipliedAlpha: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true };
       gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
     } catch {
       gl = null;
@@ -209,12 +209,31 @@
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
-    let lastFrame = 0;
+    let lastFrame = -Infinity;
     const coarse = !window.matchMedia("(pointer: fine)").matches;
+    const frameInterval = 1000 / (coarse ? 24 : 30);
 
-    function draw(now) {
+    function shouldAnimate() {
+      return !reducedMotion && heroVisible && !document.hidden;
+    }
+
+    function syncAnimation() {
+      if (shouldAnimate() && !raf) raf = requestAnimationFrame(draw);
+      else if (!shouldAnimate() && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }
+
+    function draw(now, force = false) {
       raf = 0;
       if (!width || !height) return;
+      if (!force && !shouldAnimate()) return;
+      if (!force && now - lastFrame < frameInterval - 1) {
+        syncAnimation();
+        return;
+      }
+      lastFrame = now;
 
       currentX += (targetX - currentX) * 0.07;
       currentY += (targetY - currentY) * 0.07;
@@ -236,30 +255,23 @@
 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-      if (!reducedMotion && heroVisible && !document.hidden) {
-        if (coarse) {
-          if (now - lastFrame > 33) {
-            lastFrame = now;
-            raf = requestAnimationFrame(draw);
-          } else {
-            raf = requestAnimationFrame(draw);
-          }
-        } else {
-          raf = requestAnimationFrame(draw);
-        }
-      }
+      syncAnimation();
     }
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, coarse ? 0.9 : 1.25,
+        Math.sqrt(420000 / (rect.width * rect.height)));
       width = rect.width;
       height = rect.height;
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
+      const pixelWidth = Math.max(1, Math.round(width * ratio));
+      const pixelHeight = Math.max(1, Math.round(height * ratio));
+      if (canvas.width === pixelWidth && canvas.height === pixelHeight && lastFrame !== -Infinity) return;
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
       if (raf) cancelAnimationFrame(raf);
-      draw(performance.now());
+      draw(performance.now(), true);
     }
 
     if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
@@ -268,7 +280,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(entries => {
         heroVisible = entries[0].isIntersecting;
-        if (heroVisible && !raf && !reducedMotion) draw(performance.now());
+        syncAnimation();
       }, { threshold: 0.01 }).observe(hero);
     }
 
@@ -279,9 +291,7 @@
     }, { passive: true });
     hero.addEventListener("pointerleave", () => { targetX = 0; targetY = 0; }, { passive: true });
 
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && !raf && !reducedMotion) draw(performance.now());
-    });
+    document.addEventListener("visibilitychange", syncAnimation);
 
     resize();
   })();
@@ -757,7 +767,8 @@
   /* Sakura — procedural falling petals on a fixed canvas. */
   (function initSakura() {
     const canvas = document.getElementById("sakuraCanvas");
-    if (!canvas) return;
+    const hero = document.querySelector(".hero");
+    if (!canvas || !hero) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -775,6 +786,8 @@
     let height = 0;
     let raf = 0;
     let last = 0;
+    let lastPaint = -Infinity;
+    let heroVisible = true;
     let wind = 0;
     let pointerX = 0.5;
     const petals = [];
@@ -833,7 +846,7 @@
     }
 
     function countForWidth() {
-      return width < 640 ? 12 : width < 1100 ? 18 : 26;
+      return width < 640 ? 8 : width < 1100 ? 12 : 18;
     }
 
     function drawStatic() {
@@ -850,8 +863,13 @@
 
     function step(now) {
       raf = 0;
-      const dt = Math.min((now - last) / 1000, 0.05);
+      if (now - lastPaint < 1000 / 30 - 1) {
+        syncAnimation();
+        return;
+      }
+      const dt = last ? Math.min((now - last) / 1000, 0.08) : 0;
       last = now;
+      lastPaint = now;
 
       const target = finePointer ? (pointerX - 0.5) * 44 : 0;
       wind += (target - wind) * Math.min(1, dt * 1.6);
@@ -861,6 +879,7 @@
 
       for (let i = petals.length - 1; i >= 0; i--) {
         const p = petals[i];
+        if (!heroVisible && !p.burst) continue;
         p.phase += dt * p.swaySpeed;
         p.x += (p.vx + Math.sin(p.phase) * p.swayAmp + gust) * dt;
         p.y += p.vy * dt;
@@ -877,12 +896,25 @@
         drawPetal(p);
       }
 
-      if (!document.hidden) raf = requestAnimationFrame(step);
+      syncAnimation();
+    }
+
+    function syncAnimation() {
+      const active = !reducedMotion && !document.hidden &&
+        (heroVisible || petals.some(p => p.burst));
+      if (active && !raf) {
+        raf = requestAnimationFrame(step);
+      } else if (!active && !reducedMotion) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
     }
 
     function spawnBurst(amount) {
       if (!width || !height || reducedMotion) return;
-      const available = Math.max(0, 90 - petals.length);
+      const available = Math.max(0, (finePointer ? 46 : 24) - petals.length);
       const n = Math.min(amount, available);
       for (let i = 0; i < n; i++) {
         const p = spawn(true, true);
@@ -890,17 +922,14 @@
         p.x = rand(-30, width + 30);
         petals.push(p);
       }
-      if (!raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(step);
-      }
+      syncAnimation();
     }
 
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
-      const coarse = !finePointer;
-      const ratio = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, finePointer ? 1 : 0.85,
+        Math.sqrt(1000000 / Math.max(1, width * height)));
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -918,10 +947,7 @@
       petals.length = 0;
       petals.push(...regular, ...bursts);
 
-      if (!raf && !document.hidden) {
-        last = performance.now();
-        raf = requestAnimationFrame(step);
-      }
+      syncAnimation();
     }
 
     let resizeQueued = false;
@@ -943,15 +969,13 @@
 
     window.addEventListener("sakura:burst", () => spawnBurst(28));
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-      } else if (!reducedMotion && !raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(step);
-      }
-    });
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+        syncAnimation();
+      }).observe(hero);
+    }
+    document.addEventListener("visibilitychange", syncAnimation);
 
     resize();
   })();
@@ -994,7 +1018,7 @@
     observer.observe(bar);
   })();
 
-  /* Procedural wireframe orb — canvas 2D, pauses when hero is off-screen. */
+  /* Static wireframe for browsers without efficient WebGL. */
   (function initOrb() {
     const canvas = document.getElementById("orbCanvas");
     const hero = document.querySelector(".hero");
@@ -1004,36 +1028,11 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let heroVisible = true;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-
-    function shouldAnimate() {
-      return !reducedMotion && finePointer && heroVisible && !document.hidden;
-    }
-
-    function drawOrb() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      if (!width || !height) return;
-
-      currentX += (targetX - currentX) * 0.06;
-      currentY += (targetY - currentY) * 0.06;
-
-      ctx.clearRect(0, 0, width, height);
-
+    function drawOrb(width, height) {
       const cx = width * 0.5;
       const cy = height * 0.3;
       const radius = Math.min(width * 0.36, 200, height * 0.3);
-      const time = reducedMotion ? 0.4 : performance.now() * 0.00016;
-      const spin = time + currentX * 0.7;
-      const tiltOffset = currentY * 0.35;
+      const spin = 0.4;
       const latitudes = 19;
       const longitudes = 46;
       const points = [];
@@ -1047,12 +1046,11 @@
           const x = cosLat * Math.cos(lon);
           const y = sinLat;
           const z = cosLat * Math.sin(lon);
-          const tiltY = y * Math.cos(tiltOffset) - z * Math.sin(tiltOffset) * 0.4 + tiltOffset * 0.25;
           const depth = y * 0.25 + z * 0.9;
           const scale = 3.2 / (3.2 + depth * 0.55);
           points.push({
             x: cx + x * radius * scale,
-            y: cy + tiltY * radius * scale,
+            y: cy + y * radius * scale,
             depth,
             row: i,
             col: j
@@ -1086,48 +1084,23 @@
         }
       }
 
-      if (shouldAnimate()) frame = requestAnimationFrame(drawOrb);
     }
 
     function resizeOrb() {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
+      const { width, height } = rect;
+      const ratio = Math.min(window.devicePixelRatio || 1, 1);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      drawOrb();
+      drawOrb(width, height);
     }
 
     if ("ResizeObserver" in window) new ResizeObserver(resizeOrb).observe(canvas);
     else window.addEventListener("resize", resizeOrb);
 
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(entries => {
-        heroVisible = entries[0].isIntersecting;
-        if (heroVisible) drawOrb();
-        else cancelAnimationFrame(frame);
-      }, { threshold: 0.01 }).observe(hero);
-    }
-
-    if (finePointer && !reducedMotion) {
-      hero.addEventListener("pointermove", event => {
-        const rect = hero.getBoundingClientRect();
-        targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-        targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-        if (!frame) drawOrb();
-      }, { passive: true });
-      hero.addEventListener("pointerleave", () => { targetX = 0; targetY = 0; }, { passive: true });
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) cancelAnimationFrame(frame);
-      else drawOrb();
-    });
-
-    resizeOrb();
+    if (!("ResizeObserver" in window)) resizeOrb();
   })();
 
   /* Contact modal */

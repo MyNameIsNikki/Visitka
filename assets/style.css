@@ -189,7 +189,8 @@ img {
 
 .nav.scrolled {
   border-color: var(--line-neutral);
-  background: rgba(7, 8, 13, .94);
+  background: #07080d;
+  backdrop-filter: none;
 }
 
 .nav-inner {
@@ -1393,6 +1394,22 @@ img {
   margin-top: 18px;
   font: 600 18px/1.25 var(--display);
   letter-spacing: -.03em;
+}
+
+.service-detail-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--lime);
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+
+.service-detail-link:hover,
+.service-detail-link:focus-visible {
+  color: #e4ffc0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .service-lead {
