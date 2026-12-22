@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aleyniki.ru/sitemap.xml
+Sitemap: https://aleynikki.ru/sitemap.xml

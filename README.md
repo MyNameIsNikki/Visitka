@@ -1,6 +1,6 @@
 # Visitka — сайт Nikki Aleynikov: сайты, CRM и автоматизация под ключ
 
-Одностраничный клиентский сайт: боли бизнеса и стартапов, услуги и цены, кейсы, процесс работы, FAQ и форма брифа. Тёмная тема с лаймовым акцентом и японскими мотивами. Живёт на домене https://aleyniki.ru/.
+Одностраничный клиентский сайт: боли бизнеса и стартапов, услуги и цены, кейсы, процесс работы, FAQ и форма брифа. Тёмная тема с лаймовым акцентом и японскими мотивами. Живёт на домене https://aleynikki.ru/.
 
 ## Структура
 
@@ -23,7 +23,7 @@ python -m http.server 8080
 
 GitHub Pages, ветка `main`, корень репозитория. Изменения в `main` публикуются автоматически.
 
-Кастомный домен: https://aleyniki.ru/ (файл `CNAME`, DNS: A-записи apex → GitHub Pages, `www` → CNAME `mynameisnikki.github.io`).
+Кастомный домен: https://aleynikki.ru/ (файл `CNAME`, DNS: A-записи apex → GitHub Pages, `www` → CNAME `mynameisnikki.github.io`).
 Старый адрес https://mynameisnikki.github.io/Visitka/ редиректит на новый домен.
 
 ## Японские акценты
