@@ -378,24 +378,28 @@
         '  <span class="term-command">clear</span> <span class="term-muted">— очистить вывод</span>'
       ],
       whoami: [
-        '<span class="term-ok">Nikki</span> — делаю сайты, сервисы и автоматизацию под ключ.',
+        '<span class="term-ok">Nikki</span> — делаю сайты, CRM, сервисы и автоматизацию под ключ.',
         'Remote · UTC+3 · открыт для новых проектов'
       ],
       ls: [
-        'oc-pilot/    NikkiNet/    portfolio/'
+        'oc-pilot/    NikkiNet/    sablegrit/    portfolio/'
       ],
       services: [
         '<span class="term-info">Что можно заказать:</span>',
-        '  лендинг ............. <span class="term-ok">от 15 000 ₽</span> · 3–5 дней',
-        '  корпоративный сайт .. <span class="term-ok">от 35 000 ₽</span> · 1–2 недели',
-        '  веб-приложение ...... <span class="term-ok">от 60 000 ₽</span> · от 3 недель',
-        '  бот / автоматизация . <span class="term-ok">от 15 000 ₽</span> · 2–7 дней',
-        '  DevOps / защита / AI  <span class="term-ok">от 25 000 ₽</span>',
+        '  лендинг ............. <span class="term-ok">от 9 000 ₽</span> · 3–5 дней',
+        '  сайт / каталог ...... <span class="term-ok">от 25 000 ₽</span> · 1–2 недели',
+        '  CRM под ключ ........ <span class="term-ok">от 20 000 ₽</span> · 5–14 дней',
+        '  бот / автоматизация . <span class="term-ok">от 10 000 ₽</span> · 2–7 дней',
+        '  веб-приложение ...... <span class="term-ok">от 40 000 ₽</span> · от 3 недель',
+        '  MVP для стартапа .... <span class="term-ok">от 50 000 ₽</span> · от 2 недель',
+        '  DevOps / защита / AI  <span class="term-ok">от 15 000 ₽</span>',
+        '  поддержка и правки .. <span class="term-ok">от 5 000 ₽</span>',
         '<span class="term-muted">Оценка бесплатно · кнопка «Обсудить проект»</span>'
       ],
       projects: [
         '<span class="term-ok">oc-pilot</span> <span class="term-muted">—</span> проверка качества и безопасности кода с AI',
         '<span class="term-ok">NikkiNet</span> <span class="term-muted">—</span> стабильный доступ к сети для Windows',
+        '<span class="term-ok">Sablegrit</span> <span class="term-muted">—</span> локальная OSINT-платформа на Rust для досье и расследований',
         '<span class="term-muted">github.com/MyNameIsNikki</span>'
       ],
       contact: [
@@ -602,8 +606,10 @@
     }
 
     const items = [
-      { label: "Услуги и цены", kind: "секция", keywords: "services услуги цены стоимость заказать сайт лендинг бот автоматизация サービス さーびす", run: () => goTo("#services") },
-      { label: "Кейсы и проекты", kind: "секция", keywords: "projects кейсы работы портфолио oc-pilot nikkinet プロジェクト ぷろじぇくと", run: () => goTo("#projects") },
+      { label: "Боли бизнеса", kind: "секция", keywords: "pains боли проблемы бизнес стартап клиенты заявки потеря заявок 課題 かだい", run: () => goTo("#pains") },
+      { label: "Услуги и цены", kind: "секция", keywords: "services услуги цены стоимость заказать сайт лендинг crm бот автоматизация mvp поддержка サービス さーびす", run: () => goTo("#services") },
+      { label: "Кейсы и проекты", kind: "секция", keywords: "projects кейсы работы портфолио oc-pilot nikkinet sablegrit プロジェクト ぷろじぇくと", run: () => goTo("#projects") },
+      { label: "Заказать CRM", kind: "действие", keywords: "crm amo амо битрикс битрикс24 продажи воронка внедрение 営業 えいぎょう", run: () => { const btn = [...document.querySelectorAll(".open-contact")].find(b => (b.dataset.service || "").startsWith("CRM")); if (btn) btn.click(); } },
       { label: "Как я работаю", kind: "секция", keywords: "process процесс этапы как работаю сроки оплата 流れ ながれ", run: () => goTo("#process") },
       { label: "Обо мне", kind: "секция", keywords: "about обо мне кто такой 私について わたし", run: () => goTo("#about") },
       { label: "Технологии", kind: "секция", keywords: "stack стек технологии навыки 技術スタック すたっく", run: () => goTo("#stack") },
