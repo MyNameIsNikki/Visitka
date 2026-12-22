@@ -2653,6 +2653,21 @@ img {
   width: 100%;
 }
 
+.form-submit[disabled] {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
+.form-honey {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .form-copy {
   min-height: 48px;
   flex: 1 1 160px;

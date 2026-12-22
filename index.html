@@ -97,8 +97,8 @@
 }
 </script>
 
-<link rel="stylesheet" href="assets/style.css?v=3">
-<script src="assets/app.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=5">
+<script src="assets/app.js?v=5" defer></script>
 </head>
 
 <body>
@@ -1785,11 +1785,13 @@
     <h2 id="modalTitle">Расскажите о задаче.</h2>
 
     <p class="modal-intro" id="modalIntro">
-      Заполните короткий бриф. После отправки откроется почтовое приложение
-      с готовым письмом – его можно скопировать и отправить в Telegram или на почту.
+      Заполните короткий бриф – заявка придёт мне на почту, и я отвечу в течение дня.
+      Если автоматическая отправка не сработает, письмо можно скопировать и отправить
+      в Telegram или на почту.
     </p>
 
     <form class="form" id="contactForm" novalidate>
+      <input class="form-honey" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-row">
         <div class="field">
           <label for="contactName">Ваше имя *</label>
@@ -1844,14 +1846,14 @@
       </div>
 
       <div class="form-note">
-        Сайт не отправляет и не хранит введённые данные. Информация будет передана
-        только через письмо, которое вы подтвердите в своём почтовом приложении.
-        Обычно отвечаю в течение дня.
+        Заявка отправляется через сервис FlowForm и приходит мне на почту – на сайте
+        введённые данные не сохраняются. Если отправка не сработает, письмо можно
+        скопировать и отправить в Telegram или на почту. Обычно отвечаю в течение дня.
       </div>
 
       <div class="form-actions">
         <button class="button button-primary form-submit" type="submit">
-          Составить письмо
+          <span class="form-submit-label">Отправить заявку</span>
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <path d="M4 5h16v14H4z"/>
             <path d="m4 7 8 6 8-6"/>

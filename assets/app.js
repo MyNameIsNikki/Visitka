@@ -1196,6 +1196,15 @@
       status.classList.toggle("is-error", isError);
     };
 
+    let sending = false;
+    const submitButton = form.querySelector(".form-submit");
+    const submitLabel = form.querySelector(".form-submit-label");
+    const setSending = value => {
+      sending = value;
+      if (submitButton) submitButton.disabled = value;
+      if (submitLabel) submitLabel.textContent = value ? "Отправляю…" : "Отправить заявку";
+    };
+
     function buildLetter() {
       const data = new FormData(form);
       const name = String(data.get("name") || "").trim();
@@ -1243,8 +1252,24 @@
       }
     }
 
-    form.addEventListener("submit", event => {
+    function buildPayload() {
+      const data = new FormData(form);
+      const { subject } = buildLetter();
+      return {
+        name: String(data.get("name") || "").trim(),
+        company: String(data.get("company") || "").trim() || "не указана",
+        contact: String(data.get("contact") || "").trim(),
+        type: String(data.get("type") || "Заказ сайта или сервиса"),
+        budget: String(data.get("budget") || "Пока не знаю – нужна оценка"),
+        message: String(data.get("message") || "").trim(),
+        _subject: subject,
+        _gotcha: String(data.get("_gotcha") || "")
+      };
+    }
+
+    form.addEventListener("submit", async event => {
       event.preventDefault();
+      if (sending) return;
       if (!form.reportValidity()) {
         setStatus("Заполните обязательные поля: имя, контакт и описание задачи.", true);
         return;
@@ -1253,8 +1278,35 @@
       const { subject, body } = buildLetter();
       const mailto = `mailto:aleynikovnv@mail.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      setStatus("Открываю почтовое приложение. Если ничего не произошло, скопируйте письмо кнопкой рядом.");
-      window.location.href = mailto;
+      setSending(true);
+      setStatus("Отправляю заявку…");
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch("https://flowform.to/aleynikovnv@mail.ru", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(buildPayload()),
+          signal: controller.signal
+        });
+        let result = {};
+        try { result = await response.json(); } catch { result = {}; }
+        if (!response.ok || String(result.success) !== "true") {
+          throw new Error(result.message || `HTTP ${response.status}`);
+        }
+        form.reset();
+        setStatus("Заявка отправлена. Отвечу в течение дня – обычно быстрее.");
+      } catch (error) {
+        setStatus("Не удалось отправить автоматически. Открываю почтовое приложение – если оно не открылось, скопируйте письмо кнопкой рядом.", true);
+        window.location.href = mailto;
+      } finally {
+        window.clearTimeout(timeout);
+        setSending(false);
+      }
     });
 
     const copyButton = document.getElementById("copyLetter");
