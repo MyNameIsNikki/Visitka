@@ -145,11 +145,11 @@ body {
   display: block;
   margin: 0;
   color: var(--mint);
-  font-family: "Segoe UI Black", "Arial Black", "Segoe UI", Arial, sans-serif;
-  font-size: clamp(30px, 2.95vw, 46px);
-  font-weight: 900;
-  line-height: .98;
-  letter-spacing: -.022em;
+  font-family: var(--display);
+  font-size: clamp(38px, 4.3vw, 62px);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: .01em;
   text-transform: uppercase;
   text-decoration: none;
   overflow-wrap: normal;
@@ -762,7 +762,7 @@ a { color: inherit; }
   object-position: center top;
   filter: none;
 }
-.resume-name { color: #fff; font-family: "Segoe UI Black", "Arial Black", "Segoe UI", Arial, sans-serif; font-size: 30px; font-weight: 900; letter-spacing: -.018em; line-height: 1.02; }
+.resume-name { color: #fff; font-family: var(--display); font-size: 32px; font-weight: 400; letter-spacing: .01em; line-height: .98; }
 .resume-position { color: var(--mint); font: 500 11px/1.5 var(--mono); letter-spacing: .05em; }
 .resume-sidebar-grid { border-color: rgba(245, 247, 241, .15); color: #f5f7f1; }
 .resume-label { color: rgba(245, 247, 241, .74); font: 600 10px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
