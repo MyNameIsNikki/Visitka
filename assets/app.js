@@ -631,6 +631,8 @@
       { label: "Скопировать ссылку на резюме", kind: "ссылка", keywords: "copy resume link резюме ссылка 履歴書 りれきしょ こぴー", run: async () => { const url = `${window.location.href.split("#")[0]}#resume`; const ok = await copyText(url); notify(ok ? "Ссылка на резюме скопирована" : "Не удалось скопировать ссылку"); } },
       { label: "Устроить цветение сакуры", kind: "桜", keywords: "sakura сакура さくら цветение лепестки hanami 桜 はな はなみ", run: () => { window.dispatchEvent(new CustomEvent("sakura:burst")); notify("Лепестки сакуры уже в воздухе"); } },
       { label: "Открыть Telegram", kind: "@Nikki_Commercial", keywords: "telegram tg телеграм написать てれぐらむ", run: () => window.open("https://t.me/Nikki_Commercial", "_blank", "noopener") },
+      { label: "Открыть VK", kind: "vk.ru/aley.nikki", keywords: "vk вк вконтакте написать ぶいけー", run: () => window.open("https://vk.ru/aley.nikki", "_blank", "noopener") },
+      { label: "Скопировать номер для MAX", kind: "+7 928 355-07-77", keywords: "max макс мессенджер номер телефон написать скопировать まっくす", run: async () => { const ok = await copyText("+79283550777"); notify(ok ? "Номер для MAX скопирован: +7 928 355-07-77" : "Не удалось скопировать. Номер для MAX: +7 928 355-07-77"); } },
       { label: "Открыть GitHub", kind: "MyNameIsNikki", keywords: "github гитхаб код репозитории ぎっとはぶ", run: () => window.open("https://github.com/MyNameIsNikki", "_blank", "noopener") },
       { label: "Написать на почту", kind: "mailto", keywords: "email почта написать письмо めーる", run: () => { window.location.href = "mailto:aleynikovnv@mail.ru"; } }
     ];
@@ -1319,7 +1321,7 @@
         const { subject, body } = buildLetter();
         const copied = await copyText(`Кому: aleynikovnv@mail.ru\nТема: ${subject}\n\n${body}`);
         setStatus(copied
-          ? "Письмо скопировано – вставьте его в почту или Telegram."
+          ? "Письмо скопировано – вставьте его в почту, Telegram, VK или MAX."
           : "Не удалось скопировать автоматически. Выделите текст письма вручную.", !copied);
       });
     }
