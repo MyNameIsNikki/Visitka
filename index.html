@@ -97,9 +97,9 @@
 }
 </script>
 
-<link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="stylesheet" href="assets/editorial.css?v=9">
-<script src="assets/app.js?v=9" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/editorial.css?v=11">
+<script src="assets/app.js?v=11" defer></script>
 </head>
 
 <body>
@@ -119,6 +119,20 @@
     <a class="rail-name" href="#top">Никита<br>Алейников</a>
     <p class="rail-role">Сайты, CRM, сервисы и автоматизация под ключ.</p>
   </div>
+
+  <nav class="rail-nav" aria-label="Содержание сайта">
+    <p class="rail-nav-title"><span>Содержание сайта</span><span lang="ja">目次</span></p>
+    <ol>
+      <li><a href="#services"><span class="rail-nav-num">01</span><span class="rail-nav-label">Услуги и цены</span><span class="rail-nav-jp" lang="ja">サービス</span></a></li>
+      <li><a href="#projects"><span class="rail-nav-num">02</span><span class="rail-nav-label">Кейсы</span><span class="rail-nav-jp" lang="ja">事例</span></a></li>
+      <li><a href="#process"><span class="rail-nav-num">03</span><span class="rail-nav-label">Процесс</span><span class="rail-nav-jp" lang="ja">流れ</span></a></li>
+      <li><a href="#about"><span class="rail-nav-num">04</span><span class="rail-nav-label">Обо мне</span><span class="rail-nav-jp" lang="ja">私について</span></a></li>
+      <li><a href="#stack"><span class="rail-nav-num">05</span><span class="rail-nav-label">Технологии</span><span class="rail-nav-jp" lang="ja">技術</span></a></li>
+      <li><a href="#faq"><span class="rail-nav-num">06</span><span class="rail-nav-label">Вопросы</span><span class="rail-nav-jp" lang="ja">質問</span></a></li>
+      <li><a href="#resume"><span class="rail-nav-num">07</span><span class="rail-nav-label">Резюме</span><span class="rail-nav-jp" lang="ja">履歴書</span></a></li>
+      <li><a href="#contact"><span class="rail-nav-num">08</span><span class="rail-nav-label">Контакты</span><span class="rail-nav-jp" lang="ja">連絡先</span></a></li>
+    </ol>
+  </nav>
 
   <div class="rail-bottom">
     <button class="rail-cta open-contact" type="button">Обсудить проект <span aria-hidden="true">↗</span></button>
@@ -154,16 +168,31 @@
     </button>
 
     <div class="nav-links" id="navLinks">
-      <a href="#services">Услуги</a>
-      <a href="#projects">Кейсы</a>
-      <a href="#process">Процесс</a>
-      <a href="#about">Обо мне</a>
-      <a href="#faq">Вопросы</a>
+      <p class="nav-links-title"><span>Содержание сайта</span><span lang="ja">目次</span></p>
+      <a href="#services"><span><b>01</b> Услуги и цены</span><i lang="ja">サービス</i></a>
+      <a href="#projects"><span><b>02</b> Кейсы</span><i lang="ja">事例</i></a>
+      <a href="#process"><span><b>03</b> Процесс</span><i lang="ja">流れ</i></a>
+      <a href="#about"><span><b>04</b> Обо мне</span><i lang="ja">私について</i></a>
+      <a href="#stack"><span><b>05</b> Технологии</span><i lang="ja">技術</i></a>
+      <a href="#faq"><span><b>06</b> Вопросы</span><i lang="ja">質問</i></a>
+      <a href="#resume"><span><b>07</b> Резюме</span><i lang="ja">履歴書</i></a>
+      <a href="#contact"><span><b>08</b> Контакты</span><i lang="ja">連絡先</i></a>
       <button class="nav-cmd" id="paletteOpen" type="button" aria-label="Ctrl K" title="Открыть командную панель">
         <span>Ctrl K</span>
       </button>
       <button class="nav-cta open-contact" type="button">Обсудить проект</button>
     </div>
+  </div>
+  <div class="nav-sections" aria-label="Содержание сайта">
+    <span class="nav-sections-label">Содержание <i lang="ja">目次</i></span>
+    <a href="#services"><b>01</b> Услуги</a>
+    <a href="#projects"><b>02</b> Кейсы</a>
+    <a href="#process"><b>03</b> Процесс</a>
+    <a href="#about"><b>04</b> Обо мне</a>
+    <a href="#stack"><b>05</b> Стек</a>
+    <a href="#faq"><b>06</b> Вопросы</a>
+    <a href="#resume"><b>07</b> Резюме</a>
+    <a href="#contact"><b>08</b> Контакты</a>
   </div>
 </nav>
 
@@ -469,7 +498,7 @@
   <section class="section services" id="services">
     <div class="container">
       <div class="section-header reveal">
-        <div class="kicker">Услуги и цены <span class="kicker-jp" lang="ja">サービス</span></div>
+        <div class="kicker"><span class="kicker-num">01</span> Услуги и цены <span class="kicker-jp" lang="ja">サービス</span></div>
         <h2 class="section-title">Понятные услуги.<br>Честные цены.</h2>
         <p class="section-description">
           Девять направлений – от лендинга за пару дней до CRM и MVP для стартапа.
@@ -797,7 +826,7 @@
   <section class="section work" id="projects">
     <div class="container">
       <div class="section-header reveal">
-        <div class="kicker">Кейсы и продукты <span class="kicker-jp" lang="ja">事例</span></div>
+        <div class="kicker"><span class="kicker-num">02</span> Кейсы и продукты <span class="kicker-jp" lang="ja">事例</span></div>
         <h2 class="section-title">Работающие продукты,<br>а не просто обещания.</h2>
         <p class="section-description">
           Три открытых проекта, которые можно проверить прямо сейчас. Первый
@@ -1017,7 +1046,7 @@
   <section class="section process" id="process">
     <div class="container process-layout">
       <div class="process-sticky reveal">
-        <div class="kicker">Как я работаю <span class="kicker-jp" lang="ja">流れ</span></div>
+        <div class="kicker"><span class="kicker-num">03</span> Как я работаю <span class="kicker-jp" lang="ja">流れ</span></div>
         <h2 class="section-title">Процесс<br>без сюрпризов.</h2>
         <p class="section-description">
           Понятные этапы, честные сроки и демонстрация результата на каждом шаге.
@@ -1079,7 +1108,7 @@
   <section class="section" id="about">
     <div class="container about-layout">
       <div class="about-sticky reveal">
-        <div class="kicker">Обо мне <span class="kicker-jp" lang="ja">私について</span></div>
+        <div class="kicker"><span class="kicker-num">04</span> Обо мне <span class="kicker-jp" lang="ja">私について</span></div>
         <h2 class="section-title">Один человек –<br>вся команда.</h2>
         <div class="about-index">
           <span><b>01</b> САЙТЫ <i lang="ja">製品</i></span>
@@ -1150,7 +1179,7 @@
   <section class="section stack" id="stack">
     <div class="container">
       <div class="section-header reveal">
-        <div class="kicker">Технологии <span class="kicker-jp" lang="ja">技術スタック</span></div>
+        <div class="kicker"><span class="kicker-num">05</span> Технологии <span class="kicker-jp" lang="ja">技術スタック</span></div>
         <h2 class="section-title">Современный стек.<br>Без лишних слов.</h2>
         <p class="section-description">
           Технологии – не самоцель, а инструменты. Вот из чего я собираю решения
@@ -1322,7 +1351,7 @@
   <section class="section faq" id="faq">
     <div class="container faq-layout">
       <div class="faq-sticky reveal">
-        <div class="kicker">Частые вопросы <span class="kicker-jp" lang="ja">質問</span></div>
+        <div class="kicker"><span class="kicker-num">06</span> Частые вопросы <span class="kicker-jp" lang="ja">質問</span></div>
         <h2 class="section-title">Отвечаю<br>заранее.</h2>
         <p class="section-description">
           Собрал вопросы, которые задают чаще всего. Если вашего здесь нет –
@@ -1421,7 +1450,7 @@
   <section class="section resume-section" id="resume">
     <div class="container">
       <div class="section-header reveal">
-        <div class="kicker">Резюме <span class="kicker-jp" lang="ja">履歴書</span></div>
+        <div class="kicker"><span class="kicker-num">07</span> Резюме <span class="kicker-jp" lang="ja">履歴書</span></div>
         <h2 class="section-title">Для тех, кто любит<br>проверять факты.</h2>
         <p class="section-description">
           Краткая версия опыта, навыков и проектов. Пригодится, если вы
@@ -1721,7 +1750,7 @@
       <div class="contact-card reveal">
         <img class="sakura-branch sakura-branch--contact" src="assets/sakura.svg" alt="" width="460" height="300" aria-hidden="true" loading="lazy" decoding="async">
         <div class="contact-content">
-          <div class="kicker">Начнём проект <span class="kicker-jp" lang="ja">連絡先</span></div>
+          <div class="kicker"><span class="kicker-num">08</span> Начнём проект <span class="kicker-jp" lang="ja">連絡先</span></div>
 
           <h2 class="contact-title">
             Давайте обсудим<br>
