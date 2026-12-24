@@ -1307,21 +1307,20 @@ a { color: inherit; }
 }
 
 /* ---------- Type scale tokens ----------
-   12px – micro labels, tags, numbers
-   13px – mono meta, buttons, kickers, small links
+   13px – micro labels, tags, numbers
+   14px – mono meta, buttons, small links
    15px – card body / secondary copy
-   16px – main body copy */
-:root {
-  --fs-micro: 12px;
-  --fs-label: 13px;
+   16px – main body copy, section eyebrows */ :root {
+  --fs-micro: 13px;
+  --fs-label: 14px;
   --fs-small: 15px;
   --fs-body: 16px;
 }
 
 /* Section eyebrows */
-.kicker { font-size: var(--fs-label); line-height: 1.4; letter-spacing: .1em; }
-.kicker-jp { color: #3d443c; opacity: 1; font-size: 14px; line-height: 1.2; letter-spacing: .08em; }
-.kicker::after { width: 14px; height: 14px; }
+.kicker { gap: 11px; margin-bottom: 20px; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: .08em; }
+.kicker-jp { color: #2f3a30; opacity: 1; font-size: 16px; line-height: 1.25; letter-spacing: .06em; }
+.kicker::after { width: 17px; height: 17px; }
 
 /* Micro labels, chips, tags */
 .hero-meta,
@@ -1358,26 +1357,26 @@ a { color: inherit; }
   border-radius: 999px;
   background: rgba(255, 255, 255, .5);
   color: var(--ink);
-  font: 600 13px/1.2 var(--mono);
+  font: 600 14px/1.2 var(--mono);
   letter-spacing: .02em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.about-index b { color: var(--mint-deep); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.about-index b { color: var(--mint-deep); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 .about-index i {
   margin-left: 2px;
   color: #244534;
-  font: 600 14px/1 "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font: 600 15px/1 "Yu Mincho", "Hiragino Mincho ProN", serif;
   letter-spacing: .06em;
 }
 
 /* Desktop rail */
 .rail-nav-title { font-size: var(--fs-micro); letter-spacing: .12em; }
-.rail-nav-title span:last-child { font-size: 14px; }
-.rail-nav a { font-size: 14px; line-height: 1.3; }
-.rail-nav-num { font-size: 12px; }
-.rail-nav-jp { color: rgba(244, 246, 239, .8); font-size: 12px; }
-.rail-mark { font-size: 12px; }
+.rail-nav-title span:last-child { font-size: 15px; }
+.rail-nav a { font-size: 15px; line-height: 1.3; }
+.rail-nav-num { font-size: 13px; }
+.rail-nav-jp { color: rgba(244, 246, 239, .82); font-size: 13px; }
+.rail-mark { font-size: 13px; }
 .rail-kicker, .rail-strip { font-size: var(--fs-micro); letter-spacing: .1em; }
 .rail-cta { font-size: var(--fs-label); letter-spacing: .1em; }
 .rail-mail { font-size: var(--fs-label); }
@@ -1386,7 +1385,7 @@ a { color: inherit; }
 /* Buttons and mono labels */
 .button, .nav-cta { font-size: var(--fs-label); letter-spacing: .04em; }
 .service-btn { font-size: var(--fs-label); letter-spacing: .04em; padding: 12px 16px; }
-.service-index, .pain-num, .process-num, .focus-number { font-size: 12.5px; letter-spacing: .06em; line-height: 1.4; }
+.service-index, .pain-num, .process-num, .focus-number { font-size: 13.5px; letter-spacing: .06em; line-height: 1.4; }
 .service-detail-link, .project-number, .project-link { font-size: var(--fs-label); line-height: 1.4; letter-spacing: .04em; }
 .project-subtitle { font-size: var(--fs-micro); letter-spacing: .07em; line-height: 1.45; }
 .service-meta { font-size: var(--fs-micro); letter-spacing: .04em; line-height: 1.35; }
@@ -1419,19 +1418,19 @@ a { color: inherit; }
 .stack-row-label, .stack-row-label span, .stack-row-label em { font-size: var(--fs-micro); line-height: 1.4; letter-spacing: .06em; }
 .stack-tags span { font-size: var(--fs-label); line-height: 1.3; padding: 6px 11px; }
 .resume-label { font-size: var(--fs-micro); letter-spacing: .08em; line-height: 1.4; }
-.resume-position { font-size: 12.5px; letter-spacing: .05em; line-height: 1.5; }
+.resume-position { font-size: 14px; letter-spacing: .05em; line-height: 1.5; }
 .resume-skills { gap: 7px; }
 .resume-skills span { padding: 5px 9px; font-size: var(--fs-micro); line-height: 1.3; border-radius: 8px; }
 .resume-contact { font-size: var(--fs-label); line-height: 1.55; }
 .resume-note { margin-top: 26px; font-size: 14.5px; line-height: 1.6; }
 .experience p, .experience li { font-size: var(--fs-small); line-height: 1.6; }
 .experience-company { font-size: var(--fs-label); line-height: 1.4; }
-.experience-date { font-size: 12.5px; line-height: 1.5; letter-spacing: .03em; }
+.experience-date { font-size: 14px; line-height: 1.5; letter-spacing: .03em; }
 
 /* Contact + footer */
 .contact-direct { font-size: var(--fs-label); line-height: 1.7; letter-spacing: 0; }
-.footer-brand { font-size: 12.5px; line-height: 1.5; }
-.footer-links a { font-size: 12.5px; letter-spacing: .05em; line-height: 1.4; }
+.footer-brand { font-size: 14px; line-height: 1.5; }
+.footer-links a { font-size: 14px; letter-spacing: .05em; line-height: 1.4; }
 
 /* Mobile menu, contents chips */
 .nav-links-title { font-size: var(--fs-micro); letter-spacing: .1em; }
@@ -1453,7 +1452,7 @@ a { color: inherit; }
 .toast { font-size: var(--fs-label); line-height: 1.4; }
 
 /* Modal + form */
-.modal-kicker { font-size: 12.5px; }
+.modal-kicker { font-size: 15px; letter-spacing: .08em; }
 .modal-intro { font-size: 15.5px; line-height: 1.55; }
 .modal .field label { font-size: var(--fs-micro); letter-spacing: .03em; }
 .form-note { font-size: var(--fs-label); line-height: 1.55; }
@@ -1483,9 +1482,9 @@ a { color: inherit; }
   .about-index { gap: 8px; }
   .about-index span { padding: 8px 13px; font-size: var(--fs-label); }
   .about-index b { font-size: var(--fs-micro); }
-  .about-index i { font-size: 14px; }
+  .about-index i { font-size: 15px; }
   .terminal-body { font-size: var(--fs-micro); line-height: 1.7; padding: 16px; }
-  .terminal-name { font-size: 12px; }
+  .terminal-name { font-size: 13px; }
   .modal-direct { gap: 4px 12px; font-size: var(--fs-label); }
   .footer-brand { font-size: var(--fs-label); }
   .footer-links a { font-size: var(--fs-label); }
