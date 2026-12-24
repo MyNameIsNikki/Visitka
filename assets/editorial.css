@@ -1300,7 +1300,7 @@ a { color: inherit; }
   z-index: 0;
   width: 280px;
   height: 183px;
-  background: url("assets/sakura.svg") center / contain no-repeat;
+  background: url("sakura.svg") center / contain no-repeat;
   opacity: .2;
   pointer-events: none;
   transform: rotate(-8deg);
