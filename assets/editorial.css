@@ -50,8 +50,6 @@ body {
 .announcement,
 .nav,
 .noise,
-.sakura-canvas,
-.sakura-branch,
 .floating-label,
 .orb-canvas,
 .hanko--hero,
@@ -1248,4 +1246,250 @@ a { color: inherit; }
   .contact-actions { grid-template-columns: 1fr; max-width: none; }
   .contact-actions .button { justify-content: space-between; }
   .modal-direct { gap: 4px 12px; font-size: 11.5px; }
+}
+
+/* ======================================================================
+   Sakura & readable type scale (v17)
+   ====================================================================== */
+
+/* ---------- Sakura: blossoms in hero/contact/rail + falling petals ---------- */
+.sakura-canvas {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sakura-branch {
+  display: block !important;
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.hero > .container { position: relative; z-index: 1; }
+.hero .sakura-branch--hero {
+  top: -14px;
+  right: 6px;
+  bottom: auto;
+  left: auto;
+  z-index: 3;
+  width: clamp(210px, 25vw, 340px);
+  opacity: .96;
+  transform: rotate(1deg);
+  filter: drop-shadow(0 14px 28px rgba(227, 66, 52, .14));
+}
+.contact-card { position: relative; }
+.contact-card .sakura-branch--contact {
+  top: -28px;
+  right: -24px;
+  z-index: 0;
+  width: clamp(230px, 29vw, 390px);
+  opacity: .82;
+  transform: rotate(-4deg) scaleX(-1);
+  filter: drop-shadow(0 14px 30px rgba(227, 66, 52, .12));
+}
+.contact-card .contact-content { position: relative; z-index: 1; }
+.rail::after {
+  content: "";
+  position: absolute;
+  right: -84px;
+  bottom: 92px;
+  z-index: 0;
+  width: 280px;
+  height: 183px;
+  background: url("assets/sakura.svg") center / contain no-repeat;
+  opacity: .2;
+  pointer-events: none;
+  transform: rotate(-8deg);
+}
+
+/* ---------- Type scale tokens ----------
+   12px – micro labels, tags, numbers
+   13px – mono meta, buttons, kickers, small links
+   15px – card body / secondary copy
+   16px – main body copy */
+:root {
+  --fs-micro: 12px;
+  --fs-label: 13px;
+  --fs-small: 15px;
+  --fs-body: 16px;
+}
+
+/* Section eyebrows */
+.kicker { font-size: var(--fs-label); line-height: 1.4; letter-spacing: .1em; }
+.kicker-jp { color: #3d443c; opacity: 1; font-size: 14px; line-height: 1.2; letter-spacing: .08em; }
+.kicker::after { width: 14px; height: 14px; }
+
+/* Micro labels, chips, tags */
+.hero-meta,
+.hero-roles span,
+.hero-proof,
+.proof-label,
+.pain-tag,
+.service-tag,
+.tech span,
+.process-chips span,
+.startup-chips span,
+.startup-note .chip {
+  font-size: var(--fs-micro);
+  line-height: 1.3;
+  letter-spacing: .05em;
+}
+.hero-meta { padding: 9px 14px; letter-spacing: .06em; }
+.hero-roles span { padding: 8px 13px; letter-spacing: .04em; }
+.hero-proof { line-height: 1.55; letter-spacing: .04em; }
+.proof-label { margin-top: 10px; }
+.pain-tag, .service-tag { padding: 5px 10px; letter-spacing: .05em; }
+.tech span { padding: 6px 11px; letter-spacing: .04em; }
+.process-chips span { padding: 7px 12px; }
+.startup-chips span { padding: 7px 13px; line-height: 1.25; }
+
+/* About index pills (the screenshot issue) */
+.about-index { display: grid; gap: 10px; margin-top: 30px; }
+.about-index span {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 9px 15px;
+  border: 1px solid rgba(19, 17, 14, .28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .5);
+  color: var(--ink);
+  font: 600 13px/1.2 var(--mono);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.about-index b { color: var(--mint-deep); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.about-index i {
+  margin-left: 2px;
+  color: #244534;
+  font: 600 14px/1 "Yu Mincho", "Hiragino Mincho ProN", serif;
+  letter-spacing: .06em;
+}
+
+/* Desktop rail */
+.rail-nav-title { font-size: var(--fs-micro); letter-spacing: .12em; }
+.rail-nav-title span:last-child { font-size: 14px; }
+.rail-nav a { font-size: 14px; line-height: 1.3; }
+.rail-nav-num { font-size: 12px; }
+.rail-nav-jp { color: rgba(244, 246, 239, .8); font-size: 12px; }
+.rail-mark { font-size: 12px; }
+.rail-kicker, .rail-strip { font-size: var(--fs-micro); letter-spacing: .1em; }
+.rail-cta { font-size: var(--fs-label); letter-spacing: .1em; }
+.rail-mail { font-size: var(--fs-label); }
+.rail-socials a { font-size: var(--fs-micro); letter-spacing: .05em; }
+
+/* Buttons and mono labels */
+.button, .nav-cta { font-size: var(--fs-label); letter-spacing: .04em; }
+.service-btn { font-size: var(--fs-label); letter-spacing: .04em; padding: 12px 16px; }
+.service-index, .pain-num, .process-num, .focus-number { font-size: 12.5px; letter-spacing: .06em; line-height: 1.4; }
+.service-detail-link, .project-number, .project-link { font-size: var(--fs-label); line-height: 1.4; letter-spacing: .04em; }
+.project-subtitle { font-size: var(--fs-micro); letter-spacing: .07em; line-height: 1.45; }
+.service-meta { font-size: var(--fs-micro); letter-spacing: .04em; line-height: 1.35; }
+.service-price small, .startup-price small { font-size: var(--fs-label); letter-spacing: .02em; line-height: 1.35; }
+.terminal-name { font-size: var(--fs-micro); }
+.terminal-body { font-size: var(--fs-label); line-height: 1.7; }
+
+/* Card body / secondary copy */
+.pain-text { font-size: 15.5px; line-height: 1.5; }
+.pain-fix { font-size: 14.5px; line-height: 1.55; }
+.pain-fix strong { font-size: var(--fs-micro); letter-spacing: .07em; line-height: 1.4; }
+.service-lead { font-size: 15.5px; line-height: 1.5; }
+.service-list li { font-size: var(--fs-small); line-height: 1.45; padding: 9px 0; }
+.project-description { font-size: 15.5px; line-height: 1.55; }
+.project-results li { font-size: var(--fs-small); line-height: 1.55; }
+.process-step p { font-size: var(--fs-body); line-height: 1.55; }
+.process-side p { font-size: 14.5px; line-height: 1.6; }
+.process-side strong { font-size: 14px; }
+.focus-detail { font-size: var(--fs-small); line-height: 1.45; }
+.edu-badge-text span { font-size: 14px; line-height: 1.5; }
+.about-small { font-size: var(--fs-body); }
+.startup-copy p { font-size: 15.5px; line-height: 1.55; }
+.work-cta span { font-size: 15.5px; line-height: 1.5; }
+.services-note span { font-size: var(--fs-small); }
+.services-fineprint { font-size: var(--fs-label); line-height: 1.55; }
+.faq-answer { font-size: 15.5px; line-height: 1.6; }
+.stack-group-sub { font-size: 14px; line-height: 1.5; }
+
+/* Stack + resume */
+.stack-row-label, .stack-row-label span, .stack-row-label em { font-size: var(--fs-micro); line-height: 1.4; letter-spacing: .06em; }
+.stack-tags span { font-size: var(--fs-label); line-height: 1.3; padding: 6px 11px; }
+.resume-label { font-size: var(--fs-micro); letter-spacing: .08em; line-height: 1.4; }
+.resume-position { font-size: 12.5px; letter-spacing: .05em; line-height: 1.5; }
+.resume-skills { gap: 7px; }
+.resume-skills span { padding: 5px 9px; font-size: var(--fs-micro); line-height: 1.3; border-radius: 8px; }
+.resume-contact { font-size: var(--fs-label); line-height: 1.55; }
+.resume-note { margin-top: 26px; font-size: 14.5px; line-height: 1.6; }
+.experience p, .experience li { font-size: var(--fs-small); line-height: 1.6; }
+.experience-company { font-size: var(--fs-label); line-height: 1.4; }
+.experience-date { font-size: 12.5px; line-height: 1.5; letter-spacing: .03em; }
+
+/* Contact + footer */
+.contact-direct { font-size: var(--fs-label); line-height: 1.7; letter-spacing: 0; }
+.footer-brand { font-size: 12.5px; line-height: 1.5; }
+.footer-links a { font-size: 12.5px; letter-spacing: .05em; line-height: 1.4; }
+
+/* Mobile menu, contents chips */
+.nav-links-title { font-size: var(--fs-micro); letter-spacing: .1em; }
+.nav-links-title span:last-child { font-size: 14px; }
+.nav-links a { font-size: var(--fs-body); padding: 13px 12px; }
+.nav-links a b { font-size: var(--fs-micro); }
+.nav-links a i { font-size: var(--fs-label); }
+.nav-sections-label { font-size: var(--fs-micro); letter-spacing: .06em; }
+.nav-sections-label i { font-size: var(--fs-label); }
+.nav-sections a { font-size: var(--fs-micro); padding: 7px 11px; letter-spacing: .02em; }
+.nav-sections a b { font-size: var(--fs-micro); }
+.nav-links .nav-socials a { font-size: var(--fs-micro); padding: 9px 13px; }
+.logo-mark { font-size: var(--fs-micro); }
+
+.palette-item { font-size: 15px; line-height: 1.4; }
+.palette-item .palette-kind, .palette-kind { font-size: var(--fs-micro); line-height: 1.3; letter-spacing: .02em; }
+.palette-foot { font-size: var(--fs-micro); line-height: 1.5; }
+.palette-head kbd, .palette-foot kbd { font-size: var(--fs-micro); line-height: 1.3; }
+.toast { font-size: var(--fs-label); line-height: 1.4; }
+
+/* Modal + form */
+.modal-kicker { font-size: 12.5px; }
+.modal-intro { font-size: 15.5px; line-height: 1.55; }
+.modal .field label { font-size: var(--fs-micro); letter-spacing: .03em; }
+.form-note { font-size: var(--fs-label); line-height: 1.55; }
+.form-status { font-size: var(--fs-label); }
+.modal-direct { gap: 4px 14px; font-size: var(--fs-label); line-height: 1.55; }
+
+@media (max-width: 980px) {
+  .hero .sakura-branch--hero { top: -10px; right: -10px; width: clamp(190px, 27vw, 280px); }
+}
+
+@media (max-width: 720px) {
+  .hero .sakura-branch--hero {
+    top: auto;
+    right: -28px;
+    bottom: -4px;
+    z-index: 2;
+    width: 215px;
+    opacity: .94;
+    transform: rotate(-3deg);
+  }
+  .contact-card .sakura-branch--contact {
+    top: -18px;
+    right: -64px;
+    width: 235px;
+    opacity: .6;
+  }
+  .about-index { gap: 8px; }
+  .about-index span { padding: 8px 13px; font-size: var(--fs-label); }
+  .about-index b { font-size: var(--fs-micro); }
+  .about-index i { font-size: 14px; }
+  .terminal-body { font-size: var(--fs-micro); line-height: 1.7; padding: 16px; }
+  .terminal-name { font-size: 12px; }
+  .modal-direct { gap: 4px 12px; font-size: var(--fs-label); }
+  .footer-brand { font-size: var(--fs-label); }
+  .footer-links a { font-size: var(--fs-label); }
+  .proof-label { font-size: var(--fs-micro); }
+  .hero-meta { font-size: var(--fs-micro); letter-spacing: .05em; }
+  .hero-roles span { font-size: var(--fs-micro); padding: 8px 12px; }
 }
